@@ -40,13 +40,16 @@ h1, h2, h3, h4, p { margin-top: 0; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgb(255 240 225 / 8%); background: rgb(21 17 16 / 82%); backdrop-filter: blur(16px) saturate(1.2); }
-.nav, .nav-links, .brand { display: flex; align-items: center; }
+.nav, .nav-links, .nav-actions, .brand { display: flex; align-items: center; }
 .nav { min-height: 74px; justify-content: space-between; }
 .brand { gap: 11px; }
 .brand-logo { display: block; width: 44px; height: 44px; flex: 0 0 auto; object-fit: contain; }
 .brand-name { display: grid; gap: 2px; font: 800 12px var(--display); letter-spacing: 1.2px; }
 .brand-name span { color: var(--muted); font: 400 9px var(--mono); letter-spacing: 1.4px; }
 .nav-links { gap: 32px; color: var(--ink-soft); font-size: 14px; font-weight: 500; }
+.nav-actions { gap: 10px; }
+.language-toggle { min-width: 42px; padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; font: 700 11px var(--mono); letter-spacing: .5px; transition: color .2s ease, border-color .2s ease; }
+.language-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .nav-links a { transition: color .2s ease, translate .35s var(--ease), background .25s ease, border-color .25s ease; }
 .nav-links a:hover { color: var(--accent); }
 .nav-links a:not(.nav-contact, .nav-cv) { position: relative; }
