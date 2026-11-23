@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Muhammed Amjad — Digital Card</title>
+    <meta
+      name="description"
+      content="The digital business card of Muhammed Amjad Abdushakkoor, AI & software engineer in Darmstadt. Scan to connect on LinkedIn, save the contact in one tap, or explore the portfolio."
+    />
+    <meta name="author" content="Muhammed Amjad Abdushakkoor" />
+    <meta name="theme-color" content="#151110" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Link previews (WhatsApp, LinkedIn, iMessage, Slack). Once the site has a domain,
+         make og:image absolute, e.g. https://your-domain/card-assets/og-image.jpg -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Muhammed Amjad — AI &amp; Software Engineer" />
+    <meta property="og:description" content="My digital business card. Flip it, scan it, save my contact in one tap." />
+    <meta property="og:image" content="card-assets/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Muhammed Amjad’s business card: the front, and the back with a LinkedIn QR code" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="HD_logo_gold_V2.png" type="image/png" />
+    <link rel="apple-touch-icon" href="card-assets/icon-180.png" />
+    <link rel="manifest" href="card-assets/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Amjad" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="card-assets/card.css" />
+    <script src="card-assets/qrcode.js" defer></script>
+    <script src="card-assets/card.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="home-link" href="./" aria-label="Open the full portfolio" data-i18n-aria="aria.portfolio">
+        <img src="HD_logo_gold_V2.png" alt="" width="40" height="40" />
+        <span><b>Muhammed Amjad</b><small><span data-i18n="top.portfolio">Full portfolio</span> <i aria-hidden="true">↗</i></small></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="pill-button lang-toggle" type="button" aria-label="Switch language to German">DE</button>
+        <button class="pill-button" type="button" data-action="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" /></svg>
+          <span data-i18n="top.share">Share</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="Business card" data-i18n-aria="aria.stage">
+        <p class="greeting rise"><span class="greeting-star" aria-hidden="true">✳</span> <span data-greeting>Hi there, nice to meet you.</span></p>
+
+        <div class="card-zone">
+          <div class="orbit orbit-a" aria-hidden="true"></div>
+          <div class="orbit orbit-b" aria-hidden="true"></div>
+          <div class="card-float">
+            <div class="card-shadow" aria-hidden="true"></div>
+            <div
+              class="card"
+              tabindex="0"
+              role="group"
+              aria-roledescription="business card"
+              aria-label="Business card for Muhammed Amjad Abdushakkoor. Press Enter to flip."
+              data-i18n-aria="aria.card"
+            >
+              <div class="card-inner">
+                <!-- Front -->
+                <article class="face front">
+                  <svg class="front-art" viewBox="0 0 330 528" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <g class="front-orbits">
+                      <ellipse cx="246" cy="168" rx="196" ry="74" transform="rotate(-34 246 168)" />
+                      <ellipse cx="246" cy="168" rx="108" ry="196" transform="rotate(37 246 168)" />
+                      <circle cx="246" cy="168" r="128" />
+                    </g>
+                    <circle class="front-halo" cx="246" cy="168" r="75" />
+                    <!-- Nodes orbiting the portrait, linked to it like a small knowledge graph -->
+                    <g class="front-satellites">
+                      <path class="net-line net-soft" d="M246 168 130 114M246 168 213 44M246 168 148 250M246 168 310 57" />
+                      <path class="net-line" d="M130 114 213 44" />
+                      <circle class="net-node gold" cx="130" cy="114" r="5" />
+                      <circle class="net-node ring" cx="213" cy="44" r="4.5" />
+                      <circle class="net-node" cx="148" cy="250" r="4" />
+                      <circle class="net-node gold" cx="310" cy="57" r="3.5" />
+                    </g>
+                  </svg>
+                  <div class="front-portrait"><img src="card-assets/portrait.jpg" alt="Muhammed Amjad" width="480" height="480" draggable="false" /></div>
+                  <div class="front-top">
+                    <span class="foil-logo"><img src="HD_logo_gold_V2.png" alt="" draggable="false" /></span>
+                    <span class="front-status"><i></i><span data-i18n="front.status">Open to roles</span></span>
+                  </div>
+                  <div class="front-body">
+                    <p class="front-for" data-for hidden></p>
+                    <h1 class="front-name">Muhammed Amjad <span class="foil-text">Abdushakkoor</span></h1>
+                    <p class="front-title" data-i18n="front.title">AI &amp; Software Engineer</p>
+                    <ul class="front-tags" aria-label="Focus areas" data-i18n-aria="aria.tags">
+                      <li data-i18n="tag.agentic">Agentic AI</li>
+                      <li>RAG</li>
+                      <li data-i18n="tag.graphs">Knowledge graphs</li>
+                      <li data-i18n="tag.fullstack">Full-stack</li>
+                    </ul>
+                  </div>
+                  <div class="front-foot">
+                    <span data-i18n="front.edu">M.Sc. AI &amp; ML · TU Darmstadt</span>
+                    <span class="front-flip" aria-hidden="true">↻</span>
+                  </div>
+                  <div class="sheen" aria-hidden="true"></div>
+                  <div class="glare" aria-hidden="true"></div>
+                </article>
+
+                <!-- Back -->
+                <article class="face back" aria-hidden="true">
+                  <div class="back-top">
+                    <span class="back-kicker" data-qr-kicker>Scan to connect</span>
+                    <span class="back-stars" aria-hidden="true">★★★★★</span>
+                  </div>
+                  <div class="qr-wrap">
+                    <span class="qr-corner tl" aria-hidden="true"></span><span class="qr-corner tr" aria-hidden="true"></span>
+                    <span class="qr-corner bl" aria-hidden="true"></span><span class="qr-corner br" aria-hidden="true"></span>
+                    <div class="qr-box" data-qr-target="card"></div>
+                    <span class="qr-scanline" aria-hidden="true"></span>
+                  </div>
+                  <div class="back-caption">
+                    <b data-qr-title>LinkedIn</b>
+                    <span data-qr-caption>linkedin.com/in/muhammed-amjad-ma5</span>
+                  </div>
+                  <div class="back-foot"><span>Muhammed Amjad</span><span data-i18n="front.title">AI &amp; Software Engineer</span></div>
+                  <div class="glare" aria-hidden="true"></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint-row rise">
+          <button class="card-hint" type="button" data-action="flip">
+            <span class="hint-icon" aria-hidden="true">↻</span>
+            <span data-i18n="hint">Tap to flip · drag to spin</span>
+          </button>
+          <button class="tilt-button" type="button" data-action="tilt" hidden>
+            <span aria-hidden="true">✦</span> <span data-i18n="tilt">Tilt to shine</span>
+          </button>
+        </div>
+
+        <div class="qr-modes rise" role="group" aria-label="What the QR code opens" data-i18n-aria="aria.modes">
+          <span class="qr-modes-label" aria-hidden="true" data-i18n="modes.label">QR opens</span>
+          <button type="button" data-mode="linkedin" aria-pressed="true">LinkedIn</button>
+          <button type="button" data-mode="contact" aria-pressed="false" data-i18n="mode.contact">Contact</button>
+          <button type="button" data-mode="card" aria-pressed="false" data-i18n="mode.card">This card</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="panel-title">
+        <div class="intro rise">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="intro.eyebrow">Digital business card</span></p>
+          <h2 id="panel-title"><span data-i18n="intro.title1">Let’s stay</span> <span class="serif" data-i18n="intro.title2">in touch.</span></h2>
+          <p class="intro-lead" data-i18n="intro.lead">I turn research-grade AI into products people actually use. Here’s everything you need to keep in touch.</p>
+        </div>
+
+        <div class="actions rise">
+          <a class="action action-primary" href="card-assets/muhammed-amjad.vcf" download="Muhammed-Amjad.vcf" data-action="save">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.6" /><path d="M3 19.5c.6-3.2 3.3-5.3 6.5-5.3 1.5 0 2.9.5 4 1.3M18.5 8.5v7M15 12h7" /></svg>
+            </span>
+            <span class="action-text"><b data-i18n="act.save">Save contact</b><small data-save-note>Adds me to your phone</small></span>
+            <span class="action-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="action" href="https://www.linkedin.com/in/muhammed-amjad-ma5/" target="_blank" rel="noopener">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="filled"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4V9.75Z" /></svg>
+            </span>
+            <span class="action-text"><b>LinkedIn</b><small data-i18n="act.linkedinSub">Connect with me</small></span>
+          </a>
+          <a class="action" href="mailto:amjadshukkoor@gmail.com" data-action="email">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4.5 7.5 7.5 5.5 7.5-5.5" /></svg>
+            </span>
+            <span class="action-text"><b data-i18n="act.email">Say hello</b><small data-i18n="act.emailSub">Opens your email</small></span>
+          </a>
+          <button class="action" type="button" data-action="present">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h1M20 14v1" /></svg>
+            </span>
+            <span class="action-text"><b data-i18n="act.present">Show QR</b><small data-i18n="act.presentSub">Full screen, for scanning</small></span>
+          </button>
+          <button class="action" type="button" data-action="share">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" /></svg>
+            </span>
+            <span class="action-text"><b data-i18n="act.share">Share card</b><small data-i18n="act.shareSub">Pass it to someone</small></span>
+          </button>
+        </div>
+
+        <div class="met rise">
+          <h3 data-i18n="met.title">Where did we meet?</h3>
+          <p data-i18n="met.sub">Pick one so future you remembers me. It’s added as a note when you save my contact.</p>
+          <div class="met-chips" role="group" aria-label="Where did we meet?" data-i18n-aria="met.title">
+            <button class="chip" type="button" data-met="tedx" aria-pressed="false">TEDx</button>
+            <button class="chip" type="button" data-met="fair" aria-pressed="false" data-i18n="met.fair">Career fair</button>
+            <button class="chip" type="button" data-met="conf" aria-pressed="false" data-i18n="met.conf">Conference</button>
+            <button class="chip" type="button" data-met="meetup" aria-pressed="false">Meetup</button>
+            <button class="chip" type="button" data-met="campus" aria-pressed="false" data-i18n="met.campus">On campus</button>
+            <button class="chip" type="button" data-met="online" aria-pressed="false">Online</button>
+            <button class="chip" type="button" data-met="other" aria-pressed="false" data-i18n="met.other">Somewhere else…</button>
+          </div>
+          <label class="met-custom" hidden>
+            <span class="sr-only" data-i18n="met.customLabel">Where did we meet?</span>
+            <input type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="e.g. PyData Frankfurt" data-i18n-ph="met.placeholder" />
+          </label>
+        </div>
+
+        <div class="brief rise">
+          <h3 data-i18n="brief.title">The 20-second version</h3>
+          <dl>
+            <div><dt data-i18n="brief.nowLabel">Now</dt><dd data-i18n="brief.now">Just completed my M.Sc. thesis at ABB: agentic LLM systems grounded in knowledge graphs.</dd></div>
+            <div><dt data-i18n="brief.proofLabel">Proof</dt><dd data-i18n="brief.proof">1st place at Microsoft’s Summer Mini-Hackathon ’26, and a product-passport UI now used at ABB.</dd></div>
+            <div><dt data-i18n="brief.nextLabel">Looking for</dt><dd data-i18n="brief.next">Full-time roles in AI, ML or software engineering.</dd></div>
+          </dl>
+          <div class="brief-links">
+            <a href="./"><span data-i18n="link.portfolio">Portfolio</span> <i aria-hidden="true">↗</i></a>
+            <a href="Resume%20-%20latest.pdf" download><span data-i18n="link.resume">Résumé</span> <i aria-hidden="true">↓</i></a>
+            <a href="https://github.com/Amjad-MA5" target="_blank" rel="noopener">GitHub <i aria-hidden="true">↗</i></a>
+          </div>
+        </div>
+
+        <footer class="panel-foot rise">
+          <span class="clock"><span class="clock-icon" aria-hidden="true" data-clock-icon>☀</span> <span data-clock>--:--</span></span>
+          <button class="install-button" type="button" data-action="install" hidden>
+            <span aria-hidden="true">＋</span> <span data-i18n="install">Add to home screen</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Full-screen QR for scanning -->
+    <dialog class="present" aria-labelledby="present-title">
+      <button class="present-close" type="button" data-action="close-present" aria-label="Close" data-i18n-aria="close">×</button>
+      <div class="present-body">
+        <img class="present-avatar" src="card-assets/portrait.jpg" alt="" width="480" height="480" />
+        <p class="present-kicker" id="present-title" data-qr-kicker>Scan to connect</p>
+        <div class="qr-wrap qr-wrap-present">
+          <span class="qr-corner tl" aria-hidden="true"></span><span class="qr-corner tr" aria-hidden="true"></span>
+          <span class="qr-corner bl" aria-hidden="true"></span><span class="qr-corner br" aria-hidden="true"></span>
+          <div class="qr-box" data-qr-target="present"></div>
+        </div>
+        <p class="present-name">Muhammed Amjad <span>Abdushakkoor</span></p>
+        <p class="present-caption" data-qr-caption>linkedin.com/in/muhammed-amjad-ma5</p>
+        <div class="qr-modes qr-modes-light" role="group" aria-label="What the QR code opens" data-i18n-aria="aria.modes">
+          <button type="button" data-mode="linkedin" aria-pressed="true">LinkedIn</button>
+          <button type="button" data-mode="contact" aria-pressed="false" data-i18n="mode.contact">Contact</button>
+          <button type="button" data-mode="card" aria-pressed="false" data-i18n="mode.card">This card</button>
+        </div>
+        <p class="present-tip" data-present-tip>Tip: turn your brightness up for a faster scan.</p>
+      </div>
+    </dialog>
+
+    <!-- Share sheet -->
+    <dialog class="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-inner">
+        <button class="sheet-close" type="button" data-action="close-sheet" aria-label="Close" data-i18n-aria="close">×</button>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="sheet.eyebrow">Share</span></p>
+        <h2 id="sheet-title" data-i18n="sheet.title">Pass the card on</h2>
+        <div class="link-row">
+          <code data-share-url></code>
+          <button class="small-button" type="button" data-action="copy-link" data-i18n="sheet.copy">Copy</button>
+        </div>
+        <button class="wide-button" type="button" data-action="native-share" hidden>
+          <span data-i18n="sheet.native">Share via…</span> <i aria-hidden="true">↗</i>
+        </button>
+
+        <div class="personal">
+          <h3><span data-i18n="sheet.personalTitle">Make it personal</span> <span class="spark" aria-hidden="true">✳</span></h3>
+          <p data-i18n="sheet.personalSub">Add their name and where you met. The card will greet them when they open it.</p>
+          <div class="field-row">
+            <label><span data-i18n="sheet.to">Their name</span><input name="to" type="text" maxlength="32" autocomplete="off" placeholder="Anna" /></label>
+            <label><span data-i18n="sheet.at">Where you met</span><input name="at" type="text" maxlength="40" autocomplete="off" placeholder="TEDxTUDarmstadt" /></label>
+          </div>
+          <p class="personal-preview" aria-live="polite"><small data-i18n="sheet.preview">They’ll see</small><span data-personal-preview></span></p>
+          <div class="link-row">
+            <code data-personal-url></code>
+            <button class="small-button" type="button" data-action="copy-personal" data-i18n="sheet.copy">Copy</button>
+          </div>
+          <button class="wide-button wide-button-accent" type="button" data-action="share-personal" hidden>
+            <span data-i18n="sheet.sharePersonal">Share personal link</span> <i aria-hidden="true">↗</i>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

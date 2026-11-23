@@ -182,6 +182,8 @@ const germanTranslations = {
   "AI or software?": "KI oder Software?",
   "I’m looking for my next full-time role in AI, ML or software engineering. If your team is building something ambitious, I’d love to hear about it.": "Ich suche meine nächste Vollzeitstelle in KI, Machine Learning oder Softwareentwicklung. Wenn dein Team an etwas Ambitioniertem arbeitet, freue ich mich, von dir zu hören.",
   "Copy email": "E-Mail kopieren",
+  "Digital card": "Digitale Visitenkarte",
+  "CARD": "KARTE",
   "Résumé": "Lebenslauf",
   "Download PDF": "PDF herunterladen",
   "Profile": "Profil",
