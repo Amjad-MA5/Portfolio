@@ -2,7 +2,7 @@
    Scope is limited to /card*, so the main portfolio is never affected.
    Strategy: network first (always fresh), falling back to the cache when the
    network is slow or missing, so the card still opens at events with bad signal. */
-const CACHE = "amjad-card-v2";
+const CACHE = "amjad-card-v3";
 const CORE = [
   "card.html",
   "card-assets/card.css",
