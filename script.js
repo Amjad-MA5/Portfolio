@@ -208,6 +208,11 @@ const germanTranslations = {
   "Faster, steadier moment retrieval makes long videos practical to search.": "Schnellere und stabilere Moment-Suche macht lange Videos praktisch durchsuchbar.",
   "Ask me about this": "Frag mich danach",
   "View on GitHub": "Auf GitHub ansehen",
+  "Code on GitHub": "Code auf GitHub",
+  "Raven code on GitHub": "Raven-Code auf GitHub",
+  "Norra code on GitHub": "Norra-Code auf GitHub",
+  "Desvio code on GitHub": "Desvio-Code auf GitHub",
+  "Semester planner code on GitHub": "Code des Semesterplaners auf GitHub",
   " · Microsoft Summer Mini-Hackathon 2026": " · Microsoft Summer Mini-Hackathon 2026",
   "A Neo4j knowledge graph that serves as the project’s knowledge base": "Ein Neo4j-Wissensgraph als Wissensbasis des Projekts",
   "An LLM on its own can’t be trusted with industrial asset data. Answers need to come from real sources, often several at once.": "Ein LLM allein ist für Daten zu Industrieanlagen nicht verlässlich genug. Antworten müssen aus echten Quellen stammen – oft aus mehreren zugleich.",
@@ -472,7 +477,7 @@ filterButtons.forEach((button) => {
 
 // Case study dialogs
 let lastTrigger = null;
-document.querySelectorAll(".project-link[href^='#case-']").forEach((link) => {
+document.querySelectorAll(".read-more[href^='#case-']").forEach((link) => {
   const dialog = document.querySelector(link.getAttribute("href"));
   if (!(dialog instanceof HTMLDialogElement)) return;
   link.addEventListener("click", (event) => {
@@ -657,28 +662,35 @@ if (prefersMotion && finePointer) {
     hero.style.setProperty("--py", 0);
   });
 
-  // Project art tilts toward the cursor with a soft spotlight.
+  // Project art tilts toward the cursor with a soft spotlight. The card's stretched
+  // case-study link sits on top of the art, so listen on the card and measure the art.
   document.querySelectorAll(".project-art").forEach((art) => {
+    const card = art.closest(".project-card") ?? art;
     const glare = document.createElement("span");
     glare.className = "card-glare";
     glare.setAttribute("aria-hidden", "true");
     art.append(glare);
 
-    art.addEventListener("pointermove", (event) => {
+    const resetTilt = () => {
+      art.classList.remove("is-tilting");
+      art.style.setProperty("--rx", "0deg");
+      art.style.setProperty("--ry", "0deg");
+    };
+    card.addEventListener("pointermove", (event) => {
       const rect = art.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
+      if (x < 0 || x > 1 || y < 0 || y > 1) {
+        resetTilt();
+        return;
+      }
       art.classList.add("is-tilting");
       art.style.setProperty("--ry", `${(x - 0.5) * 6}deg`);
       art.style.setProperty("--rx", `${(0.5 - y) * 6}deg`);
       art.style.setProperty("--mx", `${x * 100}%`);
       art.style.setProperty("--my", `${y * 100}%`);
     });
-    art.addEventListener("pointerleave", () => {
-      art.classList.remove("is-tilting");
-      art.style.setProperty("--rx", "0deg");
-      art.style.setProperty("--ry", "0deg");
-    });
+    card.addEventListener("pointerleave", resetTilt);
   });
 
   // Buttons lean toward the cursor.
