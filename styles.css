@@ -339,8 +339,36 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .boq-finding i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--coral); animation: source-pulse 2.4s ease-in-out infinite; }
 .boq-finding b { display: block; margin-bottom: 1px; color: #d9bfb0; font: 500 8px var(--mono); letter-spacing: 1px; }
 
-.video-window, .robot-card, .passport-ui, .hmi-card, .fl-network, .boq-sheet { transition: transform .45s var(--ease); }
+/* Project art: Raven */
+.project-art-raven { background: #201a16; }
+.project-art-raven::before { top: -120px; left: -80px; width: 350px; height: 350px; border: 1px solid rgb(232 176 148 / 18%); }
+.project-art-raven::after { right: -100px; bottom: -170px; width: 390px; height: 390px; background: #382820; }
+.raven-window { position: relative; z-index: 1; width: min(74%, 430px); padding: 11px 12px 12px; border: 1px solid #3a302a; border-radius: 10px; background: #29221e; box-shadow: 0 20px 35px rgb(0 0 0 / 36%); transform: rotate(1.5deg); }
+.raven-site { position: relative; height: 150px; overflow: hidden; border-radius: 4px; background: radial-gradient(circle at 16% 20%, #8aa27a 0 13%, transparent 14%), radial-gradient(circle at 84% 82%, #5f7a58 0 17%, transparent 18%), linear-gradient(160deg, #7e9670 0 38%, #6c875f 38% 70%, #5b7351 70%); }
+.raven-road { position: absolute; top: 50%; left: -10%; width: 120%; height: 40px; background: linear-gradient(90deg, #34302d 0 58%, #a6957c 58%); box-shadow: 0 0 0 3px rgb(214 200 180 / 30%); transform: translateY(-50%) rotate(-10deg); }
+.raven-road::after { position: absolute; top: calc(50% - 1px); left: 0; width: 58%; height: 2px; background: repeating-linear-gradient(90deg, #efe3cf 0 12px, transparent 12px 22px); content: ""; }
+.raven-delta { position: absolute; top: -5px; bottom: -5px; left: 40%; width: 18%; border: 1.5px dashed var(--coral); border-radius: 3px; background: rgb(239 159 130 / 20%); }
+.raven-box { position: absolute; z-index: 1; border: 1.5px solid #8fd09a; border-radius: 3px; }
+.raven-box::before { position: absolute; inset: 5px 4px; border-radius: 2px; background: #e0a96d; box-shadow: inset 0 -4px 0 rgb(0 0 0 / 18%); content: ""; }
+.raven-box b { position: absolute; top: -13px; left: -1.5px; padding: 1px 4px; border-radius: 2px 2px 2px 0; background: #8fd09a; color: #1d2a1f; font: 700 6.5px var(--mono); }
+.box-a { top: 36%; left: 56%; width: 38px; height: 26px; }
+.box-b { top: 54%; left: 24%; width: 32px; height: 22px; }
+.raven-legend { display: flex; align-items: center; gap: 12px; margin-top: 9px; color: #a39488; font: 400 7px var(--mono); letter-spacing: .4px; }
+.raven-legend span { display: flex; align-items: center; gap: 5px; }
+.raven-legend i { width: 10px; height: 4px; border-radius: 2px; background: #34302d; box-shadow: 0 0 0 1px #5a4c43; }
+.raven-legend span:nth-child(2) i { background: rgb(239 159 130 / 45%); box-shadow: 0 0 0 1px var(--coral); }
+.raven-legend b { margin-left: auto; color: var(--accent-strong); font-weight: 400; }
+.raven-invoice { position: absolute; z-index: 2; top: 12%; left: 6%; display: flex; align-items: center; gap: 10px; padding: 10px 15px; border-radius: 12px; background: var(--espresso); color: #fff3e9; box-shadow: 0 14px 28px rgb(0 0 0 / 60%); font-size: 11px; font-weight: 500; animation: note-float 5s ease-in-out infinite; }
+.raven-invoice i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--ok); animation: source-pulse 2.4s ease-in-out infinite; }
+.raven-invoice b { display: block; margin-bottom: 1px; color: #d9bfb0; font: 500 8px var(--mono); letter-spacing: 1px; }
+.raven-drone { position: absolute; z-index: 2; top: 9%; right: 9%; width: 46px; height: 46px; overflow: visible; animation: drone-hover 4.5s ease-in-out infinite; }
+.raven-drone circle { fill: rgb(242 232 222 / 8%); stroke: #d6c8bc; stroke-width: 1.4; stroke-dasharray: 9 4; transform-box: fill-box; transform-origin: center; animation: spin .9s linear infinite; }
+.raven-drone .drone-arms { fill: none; stroke: #8a7b70; stroke-width: 3; stroke-linecap: round; }
+.raven-drone .drone-body { fill: var(--accent); }
+
+.video-window, .robot-card, .passport-ui, .hmi-card, .fl-network, .boq-sheet, .raven-window { transition: transform .45s var(--ease); }
 .project-card:hover .boq-sheet { transform: translateY(-5px) rotate(-.5deg) scale(1.02); }
+.project-card:hover .raven-window { transform: translateY(-5px) rotate(.5deg) scale(1.02); }
 .project-card:hover .video-window { transform: translateY(-5px) rotate(-1deg) scale(1.025); }
 .project-card:hover .robot-card, .project-card:hover .passport-ui { transform: translateY(-5px) scale(1.025); }
 .project-card:hover .hmi-card { transform: translateY(-5px) rotate(1deg) scale(1.025); }
@@ -544,6 +572,7 @@ body::after {
 @keyframes playhead { from { left: 12%; } to { left: 82%; } }
 @keyframes blink { 0%, 46%, 50%, 100% { scale: 1 1; } 48% { scale: 1 .1; } }
 @keyframes dash { to { stroke-dashoffset: -16; } }
+@keyframes drone-hover { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: -6px 5px; rotate: 3deg; } }
 @keyframes case-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -615,6 +644,12 @@ body::after {
   .boq-formats { top: 14px; left: 14px; }
   .boq-formats span { font-size: 7px; }
   .boq-finding { right: 62px; bottom: 12px; padding: 8px 12px; font-size: 10px; }
+  .raven-window { width: 86%; padding: 9px 9px 8px; }
+  .raven-site { height: 110px; }
+  .raven-road { height: 30px; }
+  .raven-legend { gap: 8px; font-size: 6.5px; }
+  .raven-invoice { top: auto; right: 62px; bottom: 12px; left: auto; padding: 8px 12px; font-size: 10px; }
+  .raven-drone { top: 14px; right: 14px; width: 34px; height: 34px; }
   .about-section, .education-section { padding-block: 76px; }
   .about-grid { grid-template-columns: 1fr; }
   .about-stamp { width: min(74%, 290px); }
