@@ -1,15 +1,20 @@
 // The hero's knowledge graph. Nothing in it is decorative: every sphere is a project card on
 // this page and every dot is one of its tags, so adding a card (with a data-graph name) adds it
 // here too. It turns slowly, can be dragged, and opens a case study when a project is clicked.
-function createHeroGraph(canvas, { animate, translate, onOpen }) {
+const GRAPH_COLORS = {
+  dark: {
+    coral: [240, 166, 140], gold: [240, 200, 140], ink: [242, 232, 222], muted: [184, 167, 153], bronze: [150, 116, 98], paper: [21, 17, 16],
+    project: ["#ffe3d6", "#e8937a", "#5d2c20"], org: ["#fff4dc", "#e7b675", "#694619"],
+  },
+  light: {
+    coral: [190, 82, 52], gold: [150, 96, 20], ink: [36, 26, 21], muted: [118, 100, 89], bronze: [176, 138, 116], paper: [250, 245, 238],
+    project: ["#ffd8c7", "#d96f50", "#863720"], org: ["#ffeec9", "#dda24a", "#86550f"],
+  },
+};
+function createHeroGraph(canvas, { animate, theme, translate, onOpen }) {
+  let colors = GRAPH_COLORS[theme];
   const context = canvas.getContext("2d");
   const CAMERA = 3.3;
-  const CORAL = [240, 166, 140];
-  const GOLD = [240, 200, 140];
-  const CREAM = [242, 232, 222];
-  const MUTED = [184, 167, 153];
-  const BRONZE = [150, 116, 98];
-  const PAPER = [21, 17, 16];
   const rgba = (color, alpha) => `rgb(${color[0]} ${color[1]} ${color[2]} / ${alpha})`;
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   const easeOut = (value) => 1 - (1 - value) ** 3;
@@ -31,7 +36,8 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
     brush.fill();
     return sprite;
   };
-  const spheres = { project: makeSphere("#ffe3d6", "#e8937a", "#5d2c20"), org: makeSphere("#fff4dc", "#e7b675", "#694619") };
+  const makeSpheres = () => ({ project: makeSphere(...colors.project), org: makeSphere(...colors.org) });
+  let spheres = makeSpheres();
 
   // ---------- State
   let width = 0;
@@ -102,7 +108,7 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
     context.lineWidth = 1;
     edges.forEach((edge) => {
       const near = (edge.from.near + edge.to.near) / 2;
-      context.strokeStyle = rgba(BRONZE, (0.14 + near * near * 0.62) * opened);
+      context.strokeStyle = rgba(colors.bronze, (0.14 + near * near * 0.62) * opened);
       context.beginPath();
       context.moveTo(edge.from.sx, edge.from.sy);
       context.quadraticCurveTo(edge.bend.sx, edge.bend.sy, edge.to.sx, edge.to.sy);
@@ -110,7 +116,7 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
     });
     edges.forEach((edge) => {
       if (edge.glow < 0.01) return;
-      const color = edge.from.kind === "org" ? GOLD : CORAL;
+      const color = edge.from.kind === "org" ? colors.gold : colors.coral;
       const at = (t) => along(edge, edge.reversed ? 1 - t : t);
       const drawn = easeOut(edge.draw);
       context.strokeStyle = rgba(color, 0.85 * edge.glow);
@@ -125,7 +131,7 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
         const t = head - step * 0.016;
         if (t < 0 || t > 1) continue;
         const [x, y] = at(t);
-        context.fillStyle = rgba(CREAM, edge.glow * (1 - step / 14) ** 1.6);
+        context.fillStyle = rgba(colors.ink, edge.glow * (1 - step / 14) ** 1.6);
         context.beginPath();
         context.arc(x, y, 2.9 * (1 - step / 20), 0, Math.PI * 2);
         context.fill();
@@ -138,7 +144,7 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
   const drawNode = (node) => {
     const size = sizeOf(node);
     if (node === source && node.lit > 0.01 && node.kind !== "tool") {
-      const color = node.kind === "org" ? GOLD : CORAL;
+      const color = node.kind === "org" ? colors.gold : colors.coral;
       const light = context.createRadialGradient(node.sx, node.sy, size, node.sx, node.sy, size * 7.5);
       light.addColorStop(0, rgba(color, 0.17 * node.lit));
       light.addColorStop(0.3, rgba(color, 0.075 * node.lit));
@@ -148,21 +154,21 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
       context.fillRect(node.sx - size * 7.5, node.sy - size * 7.5, size * 15, size * 15);
     }
     if (node.ping > 0 && node.ping < 1) {
-      context.strokeStyle = rgba(node.kind === "org" ? GOLD : CORAL, (1 - node.ping) * 0.7);
+      context.strokeStyle = rgba(node.kind === "org" ? colors.gold : colors.coral, (1 - node.ping) * 0.7);
       context.lineWidth = 1.5;
       context.beginPath();
       context.arc(node.sx, node.sy, size + easeOut(node.ping) * 34, 0, Math.PI * 2);
       context.stroke();
     }
     if (node.kind === "tool") {
-      context.fillStyle = rgba(node.lit > 0.5 ? CREAM : MUTED, clamp((0.26 + node.near * 0.64) * opened + node.lit * 0.5, 0, 1));
+      context.fillStyle = rgba(node.lit > 0.5 ? colors.ink : colors.muted, clamp((0.26 + node.near * 0.64) * opened + node.lit * 0.5, 0, 1));
       context.beginPath();
       context.arc(node.sx, node.sy, size, 0, Math.PI * 2);
       context.fill();
       return;
     }
     // Paint the background behind the sphere first so lines never show through it.
-    context.fillStyle = rgba(PAPER, opened);
+    context.fillStyle = rgba(colors.paper, opened);
     context.beginPath();
     context.arc(node.sx, node.sy, size, 0, Math.PI * 2);
     context.fill();
@@ -218,9 +224,9 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
         context.textBaseline = "middle";
         context.lineJoin = "round";
         context.lineWidth = 5;
-        context.strokeStyle = rgba(PAPER, 0.9 * node.labelAlpha * opened);
+        context.strokeStyle = rgba(colors.paper, 0.9 * node.labelAlpha * opened);
         context.strokeText(text, x, y);
-        context.fillStyle = rgba(node.kind === "org" && node.isLit ? GOLD : CREAM, node.labelAlpha * opened);
+        context.fillStyle = rgba(node.kind === "org" && node.isLit ? colors.gold : colors.ink, node.labelAlpha * opened);
         context.fillText(text, x, y);
       });
   };
@@ -378,6 +384,11 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
       return Boolean(hovered || drag);
     },
     redraw: () => render(),
+    setTheme(name) {
+      colors = GRAPH_COLORS[name];
+      spheres = makeSpheres();
+      render();
+    },
     feature(key) {
       featured = byKey.get(key);
       if (!featured || hovered || drag) return;

@@ -1,6 +1,7 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const languageToggle = document.querySelector(".language-toggle");
+const themeToggle = document.querySelector(".theme-toggle");
 const prefersMotion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const germanTranslations = {
@@ -9,6 +10,7 @@ const germanTranslations = {
   "I turn research-grade AI into products people actually use. Agentic LLM systems, RAG, knowledge graphs and full-stack product engineering.": "Ich mache aus KI aus der Forschung Produkte, die Menschen wirklich nutzen. Agentische LLM-Systeme, RAG, Wissensgraphen und Full-Stack-Produktentwicklung.",
   "Skip to content": "Zum Inhalt springen",
   "Main navigation": "Hauptnavigation",
+  "Light theme": "Helles Design",
   "Amjad Abdushakkoor, home": "Amjad Abdushakkoor, Startseite",
   "Switch language to German": "Sprache auf Deutsch umstellen",
   "Switch language to English": "Sprache auf Englisch umstellen",
@@ -682,12 +684,49 @@ if ("IntersectionObserver" in window) {
 const agentRun = document.querySelector(".run");
 if (agentRun) createAgentRun(agentRun, { animate: prefersMotion });
 
+// Theme. Dark unless the visitor chose light; index.html applies that choice before the first paint.
+const currentTheme = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const showTheme = () => {
+  themeToggle?.setAttribute("aria-pressed", String(currentTheme() === "light"));
+  document.querySelector("meta[name='theme-color']").content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+};
+const setTheme = (theme) => {
+  if (theme === "light") document.documentElement.dataset.theme = "light";
+  else delete document.documentElement.dataset.theme;
+  try {
+    window.localStorage.setItem("theme", theme);
+  } catch { /* private browsing: the choice simply is not kept */ }
+  graph?.setTheme(theme);
+  showTheme();
+};
+showTheme();
+themeToggle?.addEventListener("click", () => {
+  const root = document.documentElement;
+  const theme = currentTheme() === "light" ? "dark" : "light";
+  if (!prefersMotion || !document.startViewTransition) {
+    setTheme(theme);
+    return;
+  }
+  // The new colours spread out from the button, just far enough to reach the furthest corner.
+  const { left, top, width, height } = themeToggle.getBoundingClientRect();
+  const x = left + width / 2;
+  const y = top + height / 2;
+  root.style.setProperty("--theme-x", `${x}px`);
+  root.style.setProperty("--theme-y", `${y}px`);
+  root.style.setProperty("--theme-reach", `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
+  root.classList.add("is-switching-theme");
+  const change = document.startViewTransition(() => setTheme(theme));
+  change.ready.catch(() => {});
+  change.finished.finally(() => root.classList.remove("is-switching-theme"));
+});
+
 // Hero graph, see hero-graph.js. Clicking a project opens the same case study as its card.
 const graphCanvas = document.querySelector(".hero-art canvas");
 const graph =
   graphCanvas &&
   createHeroGraph(graphCanvas, {
     animate: prefersMotion,
+    theme: currentTheme(),
     translate: (name) => (currentLanguage === "de" ? germanTranslations[name] ?? name : name),
     onOpen: (id) => openCase(document.getElementById(id)),
   });
