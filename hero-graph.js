@@ -7,8 +7,8 @@ const GRAPH_COLORS = {
     project: ["#ffe3d6", "#e8937a", "#5d2c20"], org: ["#fff4dc", "#e7b675", "#694619"],
   },
   light: {
-    coral: [190, 82, 52], gold: [150, 96, 20], ink: [36, 26, 21], muted: [118, 100, 89], bronze: [176, 138, 116], paper: [250, 245, 238],
-    project: ["#ffd8c7", "#d96f50", "#863720"], org: ["#ffeec9", "#dda24a", "#86550f"],
+    coral: [40, 108, 176], gold: [150, 96, 20], ink: [16, 32, 58], muted: [92, 112, 138], bronze: [124, 156, 192], paper: [243, 247, 252],
+    project: ["#d3e8ff", "#4a8fd0", "#173f6e"], org: ["#ffeec9", "#dda24a", "#86550f"],
   },
 };
 function createHeroGraph(canvas, { animate, theme, translate, onOpen }) {
