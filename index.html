@@ -22,10 +22,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@1&family=Manrope:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./hero-graph.js" defer></script>
+    <script src="./agent-run.js" defer></script>
     <script src="./script.js" defer></script>
     <script type="application/ld+json">
       {
@@ -60,8 +62,8 @@
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
-          <a class="nav-cv" href="./Resume%20-%20latest.pdf" download>Resume <span aria-hidden="true">↓</span></a>
-          <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+          <a class="nav-cv" href="./Resume%20-%20latest.pdf" download>Resume</a>
+          <a class="nav-contact" href="#contact">Let’s talk</a>
         </div>
         <div class="nav-actions">
           <button class="language-toggle" type="button" aria-label="Switch language to German" aria-pressed="false">DE</button>
@@ -75,7 +77,6 @@
 
     <main id="main">
       <section class="hero shell" id="home">
-        <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-copy">
           <div class="availability"><span class="status-dot"></span> Available full-time from April 2027 for AI &amp; software engineering roles</div>
           <h1>Making<br />intelligence<br /><span class="serif-word word-rotator" aria-hidden="true">useful.</span><span class="sr-only">useful.</span></h1>
@@ -84,8 +85,8 @@
             I recently completed my Master’s thesis at <strong>ABB</strong>, where I built agentic LLM systems grounded in knowledge graphs. I’ve since returned to extend its product-passport framework and run it on Microsoft Azure.
           </p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#work">See my work <span aria-hidden="true">↘</span></a>
-            <a class="button button-outline" href="./Resume%20-%20latest.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+            <a class="button button-dark" href="#work">See my work</a>
+            <a class="button button-outline" href="./Resume%20-%20latest.pdf" download>Download resume</a>
             <div class="hero-socials">
               <a href="https://www.linkedin.com/in/muhammed-amjad-ma5/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4V9.75Z" /></svg></a>
               <a href="https://github.com/Amjad-MA5" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg></a>
@@ -94,72 +95,44 @@
           <ul class="hero-meta" aria-label="Quick facts">
             <li><span>Based in</span>Darmstadt, Germany</li>
             <li><span>Degree</span>M.Sc. AI &amp; ML, TU Darmstadt</li>
-            <li><span>Languages</span>English (C2) · German (B1)</li>
+            <li><span>Languages</span>English (C2), German (B1)</li>
           </ul>
         </div>
 
-        <div class="hero-art" aria-label="Abstract illustration of connected ideas" role="img">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-center">
-            <svg viewBox="0 0 220 220" aria-hidden="true">
-              <path class="network-line" d="M34 114 74 71l46 15 54-35M34 114l37 53 49-27 54 22M74 71l20 89m26-74 0 54m54-105-5 127" />
-              <path class="network-line network-line-soft" d="m34 114 140 20M74 71l100 73M120 86l-49 81" />
-              <circle class="network-node node-lime" cx="34" cy="114" r="8" />
-              <circle class="network-node" cx="74" cy="71" r="7" />
-              <circle class="network-node node-white" cx="120" cy="86" r="11" />
-              <circle class="network-node" cx="174" cy="51" r="7" />
-              <circle class="network-node node-lime" cx="71" cy="167" r="8" />
-              <circle class="network-node" cx="120" cy="140" r="9" />
-              <circle class="network-node node-white" cx="169" cy="163" r="7" />
-              <circle class="network-node" cx="174" cy="134" r="6" />
-            </svg>
-          </div>
-          <div class="art-label label-top"><span>RESEARCH → REALITY</span></div>
-          <div class="art-label label-bottom"><span>CURIOUS BY DESIGN</span></div>
-          <div class="art-note note-one"><span class="note-icon">✳</span><span>Grounded<br />AI systems</span></div>
-          <div class="art-note note-two"><span class="note-icon">⌘</span><span>People-first<br />products</span></div>
-          <span class="art-sparkle sparkle-one">✳</span>
-          <span class="art-sparkle sparkle-two">✳</span>
+        <div class="hero-art">
+          <canvas role="img" aria-label="Interactive graph of projects and the tools behind them"></canvas>
         </div>
 
-        <div class="hero-bottom" aria-hidden="true">
-          <span>SCROLL TO EXPLORE</span>
-          <span class="scroll-line"></span>
-        </div>
       </section>
 
       <section class="proof-strip" aria-label="Highlights">
         <div class="proof-inner shell">
           <div class="proof-item"><strong>ABB</strong><span>3 roles in industrial AI since 2025</span></div>
           <div class="proof-item"><strong>2×</strong><span>1st place at hackathons in 2026</span></div>
-          <div class="proof-item"><strong data-count="250">250</strong><span>TEDx registrations, via a site I led</span></div>
-          <div class="proof-item"><strong data-count="300">~300</strong><span>Members in a community I founded</span></div>
+          <div class="proof-item"><strong>250</strong><span>TEDx registrations, via a site I led</span></div>
+          <div class="proof-item"><strong>~300</strong><span>Members in a community I founded</span></div>
         </div>
       </section>
 
       <section class="expertise-section section shell" id="expertise">
         <div class="section-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-number">01</span> WHAT I BRING</p>
-            <h2>Three things<br /><span class="serif-word">I do well.</span></h2>
+            <h2>Three things I do well</h2>
           </div>
           <p class="section-aside">Where I can add value to your team from day one, and where I’ve already done it.</p>
         </div>
         <div class="expertise-grid">
           <article class="expertise-card">
-            <span class="expertise-icon" aria-hidden="true">✳</span>
             <h3>LLM systems that stay grounded</h3>
             <p>Agentic orchestration, retrieval-augmented generation and knowledge graphs that give answers you can trace back to real data.</p>
             <ul class="expertise-proof">
               <li>Orchestrator-based agentic framework at ABB</li>
               <li>Neo4j knowledge graph for an LLM-enhanced AAS</li>
-              <li>Natural-language → G-code machine control</li>
+              <li>Natural-language G-code machine control</li>
             </ul>
             <div class="chip-row"><span>RAG</span><span>LangChain</span><span>MCP</span><span>Neo4j</span></div>
           </article>
           <article class="expertise-card">
-            <span class="expertise-icon" aria-hidden="true">⌘</span>
             <h3>Products people actually use</h3>
             <p>Full-stack engineering with a designer’s eye, from the first Figma frame to an interface a team relies on every day.</p>
             <ul class="expertise-proof">
@@ -170,7 +143,6 @@
             <div class="chip-row"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>Azure</span><span>Figma</span></div>
           </article>
           <article class="expertise-card">
-            <span class="expertise-icon" aria-hidden="true">◎</span>
             <h3>Research that ships</h3>
             <p>Comfortable reading the paper, running the experiment and then making it fast, stable and useful in practice.</p>
             <ul class="expertise-proof">
@@ -183,23 +155,40 @@
         </div>
       </section>
 
+      <section class="focus-section section" id="focus">
+        <div class="shell">
+          <div class="section-heading">
+            <h2>My current focus: agentic development</h2>
+            <p class="section-aside">The orchestrator works like a project manager. It hands tasks to specialist agents, reasons over what they bring back and sums it up.</p>
+          </div>
+          <ol class="run" aria-label="How the agents answer a question">
+            <li class="stop stop-ask" data-stop="ask"><i class="stop-dot" aria-hidden="true"></i><div><b>Question</b><span>Which drives need maintenance this month?</span></div></li>
+            <li class="stop stop-lead" data-stop="lead"><i class="stop-dot" aria-hidden="true"></i><div><b>Orchestrator</b><span class="duties"><span data-duty="plan">Plans</span> <span data-duty="delegate">Delegates</span> <span data-duty="reason">Reasons</span> <span data-duty="sum">Summarizes</span></span></div></li>
+            <li class="stop stop-graph" data-stop="graph"><i class="stop-dot" aria-hidden="true"></i><div><b>Knowledge graph agent</b><span>Follows links in Neo4j</span></div></li>
+            <li class="stop stop-rag" data-stop="rag"><i class="stop-dot" aria-hidden="true"></i><div><b>RAG agent</b><span>Retrieves the right documents</span></div></li>
+            <li class="stop stop-chart" data-stop="chart"><i class="stop-dot" aria-hidden="true"></i><div><b>Visualization agent</b><span>Turns the findings into a chart</span></div></li>
+            <li class="stop stop-done" data-stop="done"><i class="stop-dot" aria-hidden="true"></i><div><b>Answer</b><span>One summary, with a chart</span></div></li>
+          </ol>
+          <a class="button button-outline case-link" href="#case-agentic">See the agentic framework I built at ABB</a>
+        </div>
+      </section>
+
       <section class="work-section section" id="work">
         <div class="shell">
           <div class="section-heading">
             <div>
-              <p class="eyebrow"><span class="eyebrow-number">02</span> SELECTED WORK</p>
-              <h2>Ideas, put<br /><span class="serif-word">into motion.</span></h2>
+              <h2>Selected work</h2>
             </div>
             <p class="section-aside">Applied AI, research and products built for people. Open any project for the full story.</p>
           </div>
           <div class="filter-row" role="group" aria-label="Filter projects">
             <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All work <span>11</span></button>
-            <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI &amp; research <span>05</span></button>
-            <button class="filter-button" type="button" data-filter="product" aria-pressed="false">Products <span>06</span></button>
+            <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI &amp; research <span>5</span></button>
+            <button class="filter-button" type="button" data-filter="product" aria-pressed="false">Products <span>6</span></button>
           </div>
 
           <div class="project-grid">
-            <article class="project-card project-featured" data-category="ai">
+            <article class="project-card project-featured" data-category="ai" data-graph="Master’s thesis" data-graph-org="ABB">
               <div class="project-body">
                 <div class="project-art project-art-agentic">
                   <div class="agent-flow">
@@ -210,21 +199,19 @@
                     </div>
                     <div class="agent-answer"><b>GROUNDED ANSWER</b><span>3 sources cited</span></div>
                   </div>
-                  <span class="art-index">ABB / THESIS</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">AGENTIC AI · MASTER’S THESIS · COMPLETED</p><h3>Grounded answers for industrial assets</h3></div>
+                  <div><p class="project-type">Agentic AI, Master’s thesis</p><h3>Grounded answers for industrial assets</h3></div>
                   <p class="project-description">An orchestrator-based agentic framework that links multiple data sources, backed by a Neo4j knowledge graph, to give grounded, aggregated answers inside an LLM-enhanced Asset Administration Shell.</p>
                   <div class="tag-row"><span>Agents</span><span>LLMs</span><span>Neo4j</span><span>FastAPI</span><span>AAS</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-agentic" aria-label="Read the case study: Grounded answers for industrial assets">Read case study <span aria-hidden="true">→</span></a>
+                    <a class="read-more" href="#case-agentic" aria-label="Read the case study: Grounded answers for industrial assets">Read case study</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card project-featured is-reversed" data-category="product">
+            <article class="project-card project-featured is-reversed" data-category="product" data-graph="Raven">
               <div class="project-body">
                 <div class="project-art project-art-raven">
                   <svg class="raven-drone" viewBox="0 0 48 48" aria-hidden="true"><path class="drone-arms" d="m13 13 22 22M35 13 13 35" /><circle cx="12" cy="12" r="7" /><circle cx="36" cy="12" r="7" /><circle cx="12" cy="36" r="7" /><circle cx="36" cy="36" r="7" /><rect class="drone-body" x="18" y="18" width="12" height="12" rx="4" /></svg>
@@ -238,22 +225,20 @@
                     <div class="raven-legend"><span><i></i>SURVEY 01</span><span><i></i>SURVEY 02</span><b>+412 m² PAVED</b></div>
                   </div>
                   <div class="raven-invoice"><i></i><span><b>INTERIM INVOICE</b>15 / 15 checks passed</span></div>
-                  <span class="art-index">PRODUCT</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">1ST PLACE HACKATHON · DRONES · COMPUTER VISION</p><h3>Raven: billing road works from the air</h3></div>
+                  <div><p class="project-type">Computer vision, hackathon winner</p><h3>Raven: billing road works from the air</h3></div>
                   <p class="project-description">A web app that turns two drone surveys of a road site into an interim invoice that German public clients can verify. It runs 15 checks before anything is billed and exports GAEB, PDF and CSV.</p>
                   <div class="tag-row"><span>React</span><span>TypeScript</span><span>YOLO</span><span>GeoTIFF</span><span>GAEB</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-raven" aria-label="Read the case study: Raven, drone-based billing for road construction">Read case study <span aria-hidden="true">→</span></a>
-                    <a class="repo-link" href="https://github.com/Amjad-MA5/project-raven" target="_blank" rel="noopener" aria-label="Raven code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="read-more" href="#case-raven" aria-label="Read the case study: Raven, drone-based billing for road construction">Read case study</a>
+                    <a class="repo-link" href="https://github.com/Amjad-MA5/project-raven" target="_blank" rel="noopener" aria-label="Raven code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" data-category="ai">
+            <article class="project-card" data-category="ai" data-graph="Crisis Graph">
               <div class="project-body">
                 <div class="project-art project-art-crisis">
                   <div class="crisis-sources" aria-hidden="true"><span>E-MAIL</span><span>CALL</span><span>CHAT</span></div>
@@ -270,22 +255,20 @@
                     <div class="crisis-legend"><span><i></i>INFORMED</span><span><i></i>NOT TOLD</span><b>EN · NL · FR</b></div>
                   </div>
                   <div class="crisis-alert"><i></i><span><b>URGENT · 08:36</b>Fire brigade may not know</span></div>
-                  <span class="art-index">HACKATHON</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">KNOWLEDGE GRAPHS · LLM EXTRACTION</p><h3>Crisis Graph: one picture of a grid crisis</h3></div>
+                  <div><p class="project-type">Knowledge graphs, LLM extraction</p><h3>Crisis Graph: one picture of a grid crisis</h3></div>
                   <p class="project-description">Built at Elia Group’s Grid Infrastructure Hackathon: merges e-mails, calls and chats from a grid crisis into one shared picture, with a source behind every fact.</p>
                   <div class="tag-row"><span>Neo4j</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>LLMs</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-crisis" aria-label="Read the case study: Crisis Graph, crisis response intelligence for grid operators">Read case study <span aria-hidden="true">→</span></a>
-                    <a class="repo-link" href="https://github.com/Amjad-MA5/crisis-graph" target="_blank" rel="noopener" aria-label="Crisis Graph code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="read-more" href="#case-crisis" aria-label="Read the case study: Crisis Graph, crisis response intelligence for grid operators">Read case study</a>
+                    <a class="repo-link" href="https://github.com/Amjad-MA5/crisis-graph" target="_blank" rel="noopener" aria-label="Crisis Graph code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" data-category="product">
+            <article class="project-card" data-category="product" data-graph="Red-Flagger">
               <div class="project-body">
                 <div class="project-art project-art-flagger">
                   <div class="flagger-browser">
@@ -300,22 +283,20 @@
                     </div>
                   </div>
                   <div class="flagger-device"><i></i><span><b>PRIVATE</b>Runs on your device</span></div>
-                  <span class="art-index">OPEN SOURCE</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">BROWSER EXTENSION · ON-DEVICE AI</p><h3>Red-Flagger: the fine print, in plain English</h3></div>
+                  <div><p class="project-type">Browser extension, on-device AI</p><h3>Red-Flagger: the fine print, in plain English</h3></div>
                   <p class="project-description">An open-source extension for Chrome and Firefox that reads signup pages and their linked policies and flags risky clauses, like auto-renewals, arbitration and data selling, all on your device.</p>
                   <div class="tag-row"><span>JavaScript</span><span>Embeddings</span><span>Chrome</span><span>Firefox</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-flagger" aria-label="Read the case study: Red-Flagger, a privacy-first browser extension">Read case study <span aria-hidden="true">→</span></a>
-                    <a class="repo-link" href="https://github.com/Amjad-MA5/terms-checker" target="_blank" rel="noopener" aria-label="Red-Flagger code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="read-more" href="#case-flagger" aria-label="Read the case study: Red-Flagger, a privacy-first browser extension">Read case study</a>
+                    <a class="repo-link" href="https://github.com/Amjad-MA5/terms-checker" target="_blank" rel="noopener" aria-label="Red-Flagger code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" data-category="ai">
+            <article class="project-card" data-category="ai" data-graph="Temporal Branching">
               <div class="project-body">
                 <div class="project-art project-art-video">
                   <div class="video-window">
@@ -324,21 +305,19 @@
                     <div class="video-timeline"><span></span><span></span><span></span><span></span><span></span><i></i></div>
                     <div class="branch-lines"><span>BRANCH 01</span><span>BRANCH 02</span><span>BRANCH 03</span></div>
                   </div>
-                  <span class="art-index">RESEARCH</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">VIDEO UNDERSTANDING · EFFICIENT INFERENCE</p><h3>Disjoint Temporal Branching</h3></div>
+                  <div><p class="project-type">Video understanding, efficient inference</p><h3>Disjoint Temporal Branching</h3></div>
                   <p class="project-description">Making long-form video moment retrieval faster and more stable by combining parallel scaling, training-free prompting and speculative decoding.</p>
                   <div class="tag-row"><span>Video AI</span><span>LLMs</span><span>Inference</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-dtb" aria-label="Read the case study: Disjoint Temporal Branching">Read case study <span aria-hidden="true">→</span></a>
+                    <a class="read-more" href="#case-dtb" aria-label="Read the case study: Disjoint Temporal Branching">Read case study</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" data-category="product">
+            <article class="project-card" data-category="product" data-graph="Norra">
               <div class="project-body">
                 <div class="project-art project-art-norra">
                   <div class="robot-card">
@@ -348,22 +327,20 @@
                     <span class="robot-subtitle">How can I help?</span>
                     <span class="robot-chip">DE / EN</span>
                   </div>
-                  <span class="art-index">PRODUCT</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">ROBOTICS · CONVERSATIONAL AI</p><h3>Meet Norra, your smart receptionist</h3></div>
+                  <div><p class="project-type">Robotics, conversational AI</p><h3>Meet Norra, your smart receptionist</h3></div>
                   <p class="project-description">A bilingual robot app for check-in, appointments, deliveries and wayfinding, backed by Microsoft 365 calendar and email.</p>
                   <div class="tag-row"><span>FastAPI</span><span>AgentOS</span><span>Microsoft 365</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-norra" aria-label="Read the case study: Norra, the smart receptionist">Read case study <span aria-hidden="true">→</span></a>
-                    <a class="repo-link" href="https://github.com/Amjad-MA5/robot-app-v2" target="_blank" rel="noopener" aria-label="Norra code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="read-more" href="#case-norra" aria-label="Read the case study: Norra, the smart receptionist">Read case study</a>
+                    <a class="repo-link" href="https://github.com/Amjad-MA5/robot-app-v2" target="_blank" rel="noopener" aria-label="Norra code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" data-category="product">
+            <article class="project-card" data-category="product" data-graph="Product passport" data-graph-org="ABB">
               <div class="project-body">
                 <div class="project-art project-art-passport">
                   <div class="passport-ui">
@@ -373,21 +350,19 @@
                     <div class="passport-gauge"><i></i><span>76</span><small>CIRCULARITY SCORE</small></div>
                     <div class="passport-foot"><span>Materials</span><span>Impact</span><span>Repair</span></div>
                   </div>
-                  <span class="art-index">INDUSTRY</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">INDUSTRY 4.0 · SUSTAINABILITY · SHIPPED</p><h3>A clearer view of a product’s life</h3></div>
+                  <div><p class="project-type">Industry 4.0, in use at ABB</p><h3>A clearer view of a product’s life</h3></div>
                   <p class="project-description">The digital framework behind an Asset Administration Shell product passport, deployed on Microsoft Azure, used by ABB’s automation team and still growing.</p>
                   <div class="tag-row"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>Azure</span><span>AAS</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-passport" aria-label="Read the case study: ABB product passport">Read case study <span aria-hidden="true">→</span></a>
+                    <a class="read-more" href="#case-passport" aria-label="Read the case study: ABB product passport">Read case study</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" data-category="ai">
+            <article class="project-card" data-category="ai" data-graph="Talk to the machine">
               <div class="project-body">
                 <div class="project-art project-art-hmi">
                   <div class="hmi-card">
@@ -396,21 +371,19 @@
                     <div class="chat-line chat-ai"><span class="ai-star">✳</span><span>Here’s a safe starting point.<br /><code>G21 · G17 · G90</code></span></div>
                     <div class="hmi-controls"><span>TOOLPATH</span><span>◉ &nbsp; PREVIEW READY</span></div>
                   </div>
-                  <span class="art-index">PTW · TU DARMSTADT</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">LLM · HUMAN–MACHINE INTERACTION</p><h3>Talk to the machine</h3></div>
+                  <div><p class="project-type">LLMs, human–machine interaction</p><h3>Talk to the machine</h3></div>
                   <p class="project-description">An LLM-based assistant for an industrial machine’s HMI: natural-language control through generated G-code, plus retrieval of machine information.</p>
                   <div class="tag-row"><span>LLMs</span><span>RAG</span><span>G-code</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-hmi" aria-label="Read the case study: Talk to the machine">Read case study <span aria-hidden="true">→</span></a>
+                    <a class="read-more" href="#case-hmi" aria-label="Read the case study: Talk to the machine">Read case study</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card project-featured" data-category="product">
+            <article class="project-card project-featured" data-category="product" data-graph="Desvio">
               <div class="project-body">
                 <div class="project-art project-art-desvio">
                   <div class="boq-formats" aria-hidden="true"><span>XLSX</span><span>CSV</span><span>GAEB</span><span>DOCX</span><span>PDF</span></div>
@@ -423,22 +396,20 @@
                     <div class="boq-row boq-total"><span>Subtotal</span><span></span><span></span><span>13240</span></div>
                   </div>
                   <div class="boq-finding"><i></i><span><b>ARITHMETIC CHECK</b>Expected 3920 · found 4120</span></div>
-                  <span class="art-index">PRODUCT</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">DOCUMENT EXTRACTION · CONSTRUCTION</p><h3>Desvio: catching errors in construction bills</h3></div>
+                  <div><p class="project-type">Document extraction, construction</p><h3>Desvio: catching errors in construction bills</h3></div>
                   <p class="project-description">A web app that checks bills of quantities for errors across Excel, CSV, GAEB, Word and scanned PDFs, with evidence behind every finding and a reviewer workflow to confirm, correct and export them.</p>
                   <div class="tag-row"><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Document extraction</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-desvio" aria-label="Read the case study: Desvio, an integrity workbench for construction bills">Read case study <span aria-hidden="true">→</span></a>
-                    <a class="repo-link" href="https://github.com/AminDaryan/tabular-integrity-workbench" target="_blank" rel="noopener" aria-label="Desvio code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="read-more" href="#case-desvio" aria-label="Read the case study: Desvio, an integrity workbench for construction bills">Read case study</a>
+                    <a class="repo-link" href="https://github.com/AminDaryan/tabular-integrity-workbench" target="_blank" rel="noopener" aria-label="Desvio code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" data-category="product">
+            <article class="project-card" data-category="product" data-graph="Semester planner">
               <div class="project-body">
                 <div class="project-art project-art-planner">
                   <div class="planner-ui">
@@ -449,22 +420,20 @@
                     <div class="planner-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span></div>
                   </div>
                   <div class="planner-alert"><span class="ai-star">●</span> Seat open in CMPS 405</div>
-                  <span class="art-index">PRODUCT</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">WEB &amp; MOBILE · STUDENT TOOLS</p><h3>A calmer way to plan a semester</h3></div>
+                  <div><p class="project-type">Web and mobile, student tools</p><h3>A calmer way to plan a semester</h3></div>
                   <p class="project-description">A course registration and study-planning tool with streamlined scheduling, real-time alerts and course &amp; instructor reviews.</p>
                   <div class="tag-row"><span>React</span><span>Kotlin</span><span>Rule-based AI</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-planner" aria-label="Read the case study: Course registration and semester planner">Read case study <span aria-hidden="true">→</span></a>
-                    <a class="repo-link" href="https://github.com/csesdp22/sdp2223-06-m" target="_blank" rel="noopener" aria-label="Semester planner code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="read-more" href="#case-planner" aria-label="Read the case study: Course registration and semester planner">Read case study</a>
+                    <a class="repo-link" href="https://github.com/csesdp22/sdp2223-06-m" target="_blank" rel="noopener" aria-label="Semester planner code on GitHub"><svg aria-hidden="true"><use href="#icon-github" /></svg>Code on GitHub</a>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" data-category="ai">
+            <article class="project-card" data-category="ai" data-graph="Learning together">
               <div class="project-body">
                 <div class="project-art project-art-network">
                   <div class="fl-network">
@@ -475,49 +444,27 @@
                     <div class="fl-node fl-four"><span>DEVICE 04</span><b>♥</b></div>
                     <svg viewBox="0 0 340 220" aria-hidden="true"><path d="M75 45 169 107M266 45l-96 62M74 174l95-67m97 67-96-67" /></svg>
                   </div>
-                  <span class="art-index">RESEARCH</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="project-info">
-                  <div><p class="project-type">PRIVACY · DECENTRALIZED ML</p><h3>Learning together, keeping data private</h3></div>
+                  <div><p class="project-type">Privacy, decentralized ML</p><h3>Learning together, keeping data private</h3></div>
                   <p class="project-description">Federated learning for arrhythmia detection in IoT devices and for small-signal stability analysis in power systems.</p>
                   <div class="tag-row"><span>Federated learning</span><span>IoT</span><span>ML</span></div>
                   <div class="project-actions">
-                    <a class="read-more" href="#case-fl" aria-label="Read the case study: Federated learning research">Read case study <span aria-hidden="true">→</span></a>
+                    <a class="read-more" href="#case-fl" aria-label="Read the case study: Federated learning research">Read case study</a>
                   </div>
                 </div>
               </div>
             </article>
           </div>
-          <p class="work-footnote">More code on <a href="https://github.com/Amjad-MA5" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a> · or <a href="mailto:amjadshukkoor@gmail.com">ask me about any of these <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </section>
-
-      <section class="marquee" aria-label="Things I work on">
-        <div class="marquee-track">
-          <ul class="marquee-group">
-            <li>Applied AI</li><li>LLM agents</li><li>Knowledge graphs</li><li>Video understanding</li><li>Federated learning</li><li>Human–machine interaction</li><li>Product design</li>
-          </ul>
-          <ul class="marquee-group" aria-hidden="true">
-            <li>Applied AI</li><li>LLM agents</li><li>Knowledge graphs</li><li>Video understanding</li><li>Federated learning</li><li>Human–machine interaction</li><li>Product design</li>
-          </ul>
+          <p class="work-footnote">More code on <a href="https://github.com/Amjad-MA5" target="_blank" rel="noopener">GitHub</a> or <a href="mailto:amjadshukkoor@gmail.com">ask me about any of these</a></p>
         </div>
       </section>
 
       <section class="about-section" id="about">
         <div class="about-grid shell">
-          <div class="about-stamp" aria-hidden="true">
-            <div class="stamp-ring">
-              <svg class="stamp-text" viewBox="0 0 200 200">
-                <defs><path id="stamp-circle" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
-                <text><textPath href="#stamp-circle" textLength="524">BUILT AROUND PEOPLE · CURIOUS BY DESIGN · </textPath></text>
-              </svg>
-              <b>✳</b>
-            </div>
-          </div>
+          <img class="about-photo" src="./card-assets/portrait.jpg" width="480" height="480" loading="lazy" alt="Muhammed Amjad" />
           <div class="about-copy">
-            <p class="eyebrow"><span class="eyebrow-number">03</span> A LITTLE ABOUT ME</p>
-            <h2>Curious about<br />the <span class="serif-word">in-between.</span></h2>
+            <h2>Curious about the in-between</h2>
             <p class="about-lead">The space between a promising idea and something people can actually use? That’s where I like to work.</p>
             <p>My work spans AI research, full-stack product development and industrial technology. I’m in the final stretch of my Master’s in Artificial Intelligence and Machine Learning at TU Darmstadt, with my thesis at ABB on next-generation industrial AI already complete.</p>
             <p>Beyond the code, I love bringing people together. I founded a writers’ community of around 300 members at university, and I led IT and operations for TEDxTUDarmstadt.</p>
@@ -533,47 +480,46 @@
       <section class="experience-section section shell" id="experience">
         <div class="section-heading experience-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-number">04</span> THE PATH SO FAR</p>
-            <h2>Experience<br /><span class="serif-word">with intention.</span></h2>
+            <h2>Experience</h2>
           </div>
           <p class="section-aside">Different teams, big questions and a common thread: making technology work better for people.</p>
         </div>
         <div class="timeline">
           <article class="timeline-entry">
-            <div class="timeline-date">NOV 2026 — NOW</div>
+            <div class="timeline-date">Nov 2026 – now</div>
             <div class="timeline-dot"></div>
-            <div class="timeline-content"><div><h3>Student Assistant · Software Engineer</h3><p>ABB <span>· CURRENT</span></p></div><p>Back on the product-passport framework after my thesis, adding new features for ABB’s automation team and industrial design experts. I deploy and maintain it on Microsoft Azure (App Service, Storage Account, Azure OpenAI) with FastAPI and TypeScript, integrating different data sources.</p></div>
+            <div class="timeline-content"><div><h3>Student Assistant, Software Engineer</h3><p>ABB <span>Current role</span></p></div><p>Back on the product-passport framework after my thesis, adding new features for ABB’s automation team and industrial design experts. I deploy and maintain it on Microsoft Azure (App Service, Storage Account, Azure OpenAI) with FastAPI and TypeScript, integrating different data sources.</p></div>
           </article>
           <article class="timeline-entry">
-            <div class="timeline-date">APR — SEP 2026</div>
+            <div class="timeline-date">Apr – Sep 2026</div>
             <div class="timeline-dot"></div>
-            <div class="timeline-content"><div><h3>Thesis Student Worker</h3><p>ABB <span>· INDUSTRIAL AI</span></p></div><p>Completed my Master’s thesis: built an orchestrator-based agentic framework that links multiple data sources for grounded, aggregated answers, and designed the Neo4j knowledge graph behind it, served through a Python FastAPI backend. Part of an LLM-enhanced Asset Administration Shell, developed with Azure DevOps.</p></div>
+            <div class="timeline-content"><div><h3>Thesis Student Worker</h3><p>ABB <span>Industrial AI</span></p></div><p>Completed my Master’s thesis: built an orchestrator-based agentic framework that links multiple data sources for grounded, aggregated answers, and designed the Neo4j knowledge graph behind it, served through a Python FastAPI backend. Part of an LLM-enhanced Asset Administration Shell, developed with Azure DevOps.</p></div>
           </article>
           <article class="timeline-entry">
-            <div class="timeline-date">APR 2025 — MAR 2026</div>
+            <div class="timeline-date">Apr 2025 – Mar 2026</div>
             <div class="timeline-dot"></div>
-            <div class="timeline-content"><div><h3>Student Assistant · Software Engineer</h3><p>ABB <span>· PRODUCT DEVELOPMENT</span></p></div><p>Designed, built and deployed the digital framework for an AAS-based product passport on Microsoft Azure, supporting sustainable machine development; now used by ABB’s automation team. Worked across teams to align interaction design with Industry 4.0 and sustainability standards.</p></div>
+            <div class="timeline-content"><div><h3>Student Assistant, Software Engineer</h3><p>ABB <span>Product development</span></p></div><p>Designed, built and deployed the digital framework for an AAS-based product passport on Microsoft Azure, supporting sustainable machine development; now used by ABB’s automation team. Worked across teams to align interaction design with Industry 4.0 and sustainability standards.</p></div>
           </article>
           <article class="timeline-entry">
-            <div class="timeline-date">OCT 2024 — MAR 2025</div>
+            <div class="timeline-date">Oct 2024 – Mar 2025</div>
             <div class="timeline-dot"></div>
-            <div class="timeline-content"><div><h3>HIWI · LLM Development</h3><p>PTW, TU Darmstadt <span>· RESEARCH</span></p></div><p>Developed an LLM-based assistant for an industrial machine’s HMI, enabling natural-language control through generated G-code and retrieval of machine information for end users.</p></div>
+            <div class="timeline-content"><div><h3>Student Assistant, LLM Development</h3><p>PTW, TU Darmstadt <span>Research</span></p></div><p>Developed an LLM-based assistant for an industrial machine’s HMI, enabling natural-language control through generated G-code and retrieval of machine information for end users.</p></div>
           </article>
           <article class="timeline-entry">
-            <div class="timeline-date">AUG 2024 — DEC 2025</div>
+            <div class="timeline-date">Aug 2024 – Dec 2025</div>
             <div class="timeline-dot"></div>
-            <div class="timeline-content"><div><h3>IT &amp; Operations Team Lead</h3><p>TEDxTUDarmstadt <span>· LEADERSHIP</span></p></div><p>Led the website redesign, which drove 250 registrations for the November 2025 event, and ran IT operations from system administration to on-site event tech.</p></div>
+            <div class="timeline-content"><div><h3>IT &amp; Operations Team Lead</h3><p>TEDxTUDarmstadt <span>Leadership</span></p></div><p>Led the website redesign, which drove 250 registrations for the November 2025 event, and ran IT operations from system administration to on-site event tech.</p></div>
           </article>
           <article class="timeline-entry">
-            <div class="timeline-date">OCT 2023 — APR 2024</div>
+            <div class="timeline-date">Oct 2023 – Apr 2024</div>
             <div class="timeline-dot"></div>
-            <div class="timeline-content"><div><h3>Research Assistant</h3><p>Qatar University <span>· RESEARCH &amp; DEVELOPMENT</span></p></div><p>Built a mobile and web HMI for a smart converter using Firebase Realtime Database and MQTT, and contributed to research papers on AI, ML and federated learning.</p></div>
+            <div class="timeline-content"><div><h3>Research Assistant</h3><p>Qatar University <span>Research and development</span></p></div><p>Built a mobile and web HMI for a smart converter using Firebase Realtime Database and MQTT, and contributed to research papers on AI, ML and federated learning.</p></div>
           </article>
           <details class="earlier-experience">
             <summary>Earlier experience &amp; community <span aria-hidden="true">＋</span></summary>
             <div class="earlier-grid">
-              <article><p class="timeline-date">JUL — OCT 2023</p><h3>Full Stack Developer</h3><p>SkillUp · Built the React Native mobile app and React web app for an online course platform, enabling instructors to publish and manage their own courses.</p></article>
-              <article><p class="timeline-date">AUG 2021 — JAN 2023</p><h3>Founder &amp; Club President</h3><p>Qatar University Writers’ Club · Grew a community of around 300 members and organized workshops with writers and partners including the US Embassy in Qatar.</p></article>
+              <article><p class="timeline-date">Jul – Oct 2023</p><h3>Full Stack Developer</h3><p>SkillUp. Built the React Native mobile app and React web app for an online course platform, enabling instructors to publish and manage their own courses.</p></article>
+              <article><p class="timeline-date">Aug 2021 – Jan 2023</p><h3>Founder &amp; Club President</h3><p>Qatar University Writers’ Club. Grew a community of around 300 members and organized workshops with writers and partners including the US Embassy in Qatar.</p></article>
             </div>
           </details>
         </div>
@@ -582,14 +528,13 @@
       <section class="education-section">
         <div class="education-grid shell">
           <div class="education-block">
-            <p class="eyebrow"><span class="eyebrow-number">05</span> THE FOUNDATION</p>
-            <h2>Always<br /><span class="serif-word">learning.</span></h2>
-            <article class="education-item"><span class="education-year">2024 — 2027</span><div><h3>M.Sc. Artificial Intelligence &amp; Machine Learning</h3><p>Technische Universität Darmstadt · Darmstadt, Germany</p></div></article>
-            <article class="education-item"><span class="education-year">2019 — 2023</span><div><h3>B.Sc. Computer Science</h3><p>Qatar University · Doha, Qatar</p><p class="education-honors">GPA 3.41 / 4 · 4× Dean’s List · 1× Vice President’s List</p></div></article>
-            <div class="certificate"><span class="certificate-icon">✳</span><span><b>1st place</b> · Microsoft Summer Mini-Hackathon 2026<br /><small>“Wild Track” challenge</small></span></div>
-            <div class="certificate"><span class="certificate-icon">✳</span><span><b>1st place</b> · CTRL Construction Hackathon 2026<br /><small>“Eyes in the Sky” challenge</small></span></div>
+            <h2>Education</h2>
+            <article class="education-item"><span class="education-year">2024 – 2027</span><div><h3>M.Sc. Artificial Intelligence &amp; Machine Learning</h3><p>Technische Universität Darmstadt, Germany</p></div></article>
+            <article class="education-item"><span class="education-year">2019 – 2023</span><div><h3>B.Sc. Computer Science</h3><p>Qatar University, Doha, Qatar</p><p class="education-honors">GPA 3.41 / 4, 4× Dean’s List, 1× Vice President’s List</p></div></article>
+            <div class="certificate"><span><b>1st place</b>, Microsoft Summer Mini-Hackathon 2026<br /><small>“Wild Track” challenge</small></span></div>
+            <div class="certificate"><span><b>1st place</b>, CTRL Construction Hackathon 2026<br /><small>“Eyes in the Sky” challenge</small></span></div>
             <details class="cert-list">
-              <summary>Certifications <span>09</span></summary>
+              <summary>Certifications <span>9</span></summary>
               <ul>
                 <li>RAG and Agentic AI Professional Certificate <i>IBM</i></li>
                 <li>Machine Learning Specialization <i>DeepLearning.AI &amp; Stanford</i></li>
@@ -604,7 +549,7 @@
             </details>
           </div>
           <div class="skills-block">
-            <p class="eyebrow">MY TOOLKIT</p>
+            <h2 class="toolkit-title">My toolkit</h2>
             <div class="skill-group"><h3>Generative AI &amp; LLMs</h3><div class="chip-row"><span>LLM agents</span><span>Multi-agent orchestration</span><span>RAG</span><span>LangChain</span><span>MCP</span><span>Prompt engineering</span><span>Azure OpenAI</span><span>OpenAI API</span><span>Anthropic API</span><span>Vector databases</span><span>Knowledge graphs</span><span>LLMOps</span></div></div>
             <div class="skill-group"><h3>AI &amp; machine learning</h3><div class="chip-row"><span>PyTorch</span><span>scikit-learn</span><span>Pandas</span><span>NumPy</span><span>Hugging Face</span><span>NLP</span><span>Computer vision (YOLO)</span><span>Federated learning</span></div></div>
             <div class="skill-group"><h3>Languages</h3><div class="chip-row"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Kotlin</span><span>Java</span><span>C++</span></div></div>
@@ -621,35 +566,33 @@
 
       <section class="contact-section" id="contact">
         <div class="contact-inner shell">
-          <p class="eyebrow"><span class="eyebrow-number">06</span> YOUR TURN</p>
-          <h2>Hiring for<br /><span class="serif-word">AI or software?</span></h2>
+          <h2>Hiring for AI or software?</h2>
           <p class="contact-copy">I’m looking for my next full-time role in AI, ML or software engineering, starting April 2027. If your team is building something ambitious, I’d love to hear about it.</p>
           <div class="contact-email-row">
-            <a class="contact-email" href="mailto:amjadshukkoor@gmail.com">amjadshukkoor@gmail.com <span aria-hidden="true">↗</span></a>
+            <a class="contact-email" href="mailto:amjadshukkoor@gmail.com">amjadshukkoor@gmail.com</a>
             <button class="copy-button" type="button" data-copy="amjadshukkoor@gmail.com">Copy email</button>
-            <a class="copy-button" href="./card.html">Digital card <span aria-hidden="true">↗</span></a>
+            <a class="copy-button" href="./card.html">Digital card</a>
           </div>
           <div class="contact-cards">
-            <a class="contact-card" href="./Resume%20-%20latest.pdf" download><span>Résumé</span><b>Download PDF <i aria-hidden="true">↓</i></b></a>
-            <a class="contact-card" href="https://www.linkedin.com/in/muhammed-amjad-ma5/" target="_blank" rel="noopener"><span>Profile</span><b>LinkedIn <i aria-hidden="true">↗</i></b></a>
-            <a class="contact-card" href="https://github.com/Amjad-MA5" target="_blank" rel="noopener"><span>Code</span><b>GitHub <i aria-hidden="true">↗</i></b></a>
-            <a class="contact-card" href="mailto:amjadshukkoor@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role"><span>Next step</span><b>Start a conversation <i aria-hidden="true">↗</i></b></a>
+            <a class="contact-card" href="./Resume%20-%20latest.pdf" download><span>Resume</span><b>Download PDF</b></a>
+            <a class="contact-card" href="https://www.linkedin.com/in/muhammed-amjad-ma5/" target="_blank" rel="noopener"><span>Profile</span><b>LinkedIn</b></a>
+            <a class="contact-card" href="https://github.com/Amjad-MA5" target="_blank" rel="noopener"><span>Code</span><b>GitHub</b></a>
+            <a class="contact-card" href="mailto:amjadshukkoor@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role"><span>Next step</span><b>Start a conversation</b></a>
           </div>
-          <div class="contact-bottom"><span>DARMSTADT, GERMANY · CET</span><span>ENGLISH (C2) · GERMAN (B1)</span></div>
-          <span class="contact-decoration" aria-hidden="true">✳</span>
+          <div class="contact-bottom"><span>Darmstadt, Germany (CET)</span><span>English (C2), German (B1)</span></div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner shell"><a class="brand footer-brand" href="#home" aria-label="Amjad Abdushakkoor, home"><img class="brand-logo" src="./HD_logo_gold_V2.png" alt="" /><span class="brand-name">AMJAD<span>ABDUSHAKKOOR</span></span></a><span>DESIGNED &amp; BUILT WITH CURIOSITY · © <span id="current-year">2026</span></span><span class="footer-links"><a href="./card.html">CARD</a><a href="https://www.linkedin.com/in/muhammed-amjad-ma5/" target="_blank" rel="noopener">LINKEDIN</a><a href="https://github.com/Amjad-MA5" target="_blank" rel="noopener">GITHUB</a><a href="#home">BACK TO TOP ↑</a></span></div>
+      <div class="footer-inner shell"><a class="brand footer-brand" href="#home" aria-label="Amjad Abdushakkoor, home"><img class="brand-logo" src="./HD_logo_gold_V2.png" alt="" /><span class="brand-name">Muhammed Amjad<span>Abdushakkoor</span></span></a><span>© <span id="current-year">2026</span></span><span class="footer-links"><a href="./card.html">Digital card</a><a href="https://www.linkedin.com/in/muhammed-amjad-ma5/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Amjad-MA5" target="_blank" rel="noopener">GitHub</a><a href="#home">Back to top</a></span></div>
     </footer>
 
     <!-- Case studies -->
     <dialog class="case" id="case-agentic" aria-labelledby="case-agentic-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">ABB · MASTER’S THESIS · APR — SEP 2026 · COMPLETED</p>
+        <p class="case-kicker">Master’s thesis at ABB, Apr – Sep 2026</p>
         <h3 id="case-agentic-title">Grounded answers for industrial assets</h3>
         <p class="case-lead">Industrial data lives in many places. My thesis gave engineers one place to ask, and answers that are aggregated and grounded in the actual sources.</p>
         <div class="case-grid">
@@ -658,14 +601,14 @@
           <div><h4>Status</h4><p>Completed as my Master’s thesis at ABB.</p></div>
         </div>
         <div class="tag-row"><span>Agentic AI</span><span>LLMs</span><span>Neo4j</span><span>Knowledge graphs</span><span>FastAPI</span><span>Azure DevOps</span><span>AAS</span></div>
-        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Agentic%20AAS%20framework">Ask me about this <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Agentic%20AAS%20framework">Ask me about this</a>
       </div>
     </dialog>
 
     <dialog class="case" id="case-raven" aria-labelledby="case-raven-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">COMPUTER VISION · CONSTRUCTION · 1ST PLACE HACKATHON</p>
+        <p class="case-kicker">Computer vision for construction, 1st place at a hackathon</p>
         <h3 id="case-raven-title">Raven: billing road works from the air</h3>
         <p class="case-lead">A web app that turns two drone surveys of a road site into an interim invoice that German public clients can verify.</p>
         <div class="case-grid">
@@ -675,8 +618,8 @@
         </div>
         <div class="tag-row"><span>React</span><span>TypeScript</span><span>YOLO</span><span>Computer vision</span><span>GeoTIFF</span><span>GAEB</span></div>
         <div class="case-actions">
-          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Raven%20drone-based%20billing">Ask me about this <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline button-github" href="https://github.com/Amjad-MA5/project-raven" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Raven%20drone-based%20billing">Ask me about this</a>
+          <a class="button button-outline button-github" href="https://github.com/Amjad-MA5/project-raven" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub</a>
         </div>
       </div>
     </dialog>
@@ -684,7 +627,7 @@
     <dialog class="case" id="case-crisis" aria-labelledby="case-crisis-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">KNOWLEDGE GRAPHS · ELIA GROUP HACKATHON · TEAM PROJECT</p>
+        <p class="case-kicker">Team project, Elia Group hackathon</p>
         <h3 id="case-crisis-title">Crisis Graph: one picture of a grid crisis</h3>
         <p class="case-lead">When the power grid is in trouble, everyone talks at once: e-mails, calls and chats, in three languages. Crisis Graph merges them into one shared picture, with a source behind every fact.</p>
         <div class="case-grid">
@@ -694,8 +637,8 @@
         </div>
         <div class="tag-row"><span>Neo4j</span><span>Knowledge graphs</span><span>LLMs</span><span>FastAPI</span><span>React</span><span>TypeScript</span></div>
         <div class="case-actions">
-          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Crisis%20Graph">Ask me about this <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline button-github" href="https://github.com/Amjad-MA5/crisis-graph" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Crisis%20Graph">Ask me about this</a>
+          <a class="button button-outline button-github" href="https://github.com/Amjad-MA5/crisis-graph" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub</a>
         </div>
       </div>
     </dialog>
@@ -703,7 +646,7 @@
     <dialog class="case" id="case-flagger" aria-labelledby="case-flagger-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">PRODUCT · BROWSER EXTENSION · OPEN SOURCE</p>
+        <p class="case-kicker">Open-source browser extension</p>
         <h3 id="case-flagger-title">Red-Flagger: the fine print, in plain English</h3>
         <p class="case-lead">A privacy-first browser extension for Chrome and Firefox that tells you what you’d be agreeing to before you sign up or pay.</p>
         <div class="case-grid">
@@ -713,8 +656,8 @@
         </div>
         <div class="tag-row"><span>Browser extension</span><span>JavaScript</span><span>Embeddings</span><span>NLP</span><span>Privacy</span></div>
         <div class="case-actions">
-          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Red-Flagger%20browser%20extension">Ask me about this <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline button-github" href="https://github.com/Amjad-MA5/terms-checker" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Red-Flagger%20browser%20extension">Ask me about this</a>
+          <a class="button button-outline button-github" href="https://github.com/Amjad-MA5/terms-checker" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub</a>
         </div>
       </div>
     </dialog>
@@ -722,7 +665,7 @@
     <dialog class="case" id="case-dtb" aria-labelledby="case-dtb-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">RESEARCH · VIDEO UNDERSTANDING</p>
+        <p class="case-kicker">Video understanding research</p>
         <h3 id="case-dtb-title">Disjoint Temporal Branching</h3>
         <p class="case-lead">Research on making Video Moment Retrieval (VMR) more efficient and scalable for long-form video understanding.</p>
         <div class="case-grid">
@@ -731,14 +674,14 @@
           <div><h4>Why it matters</h4><p>Faster, steadier moment retrieval makes long videos practical to search.</p></div>
         </div>
         <div class="tag-row"><span>Video understanding</span><span>LLMs</span><span>Speculative decoding</span><span>Inference</span></div>
-        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Disjoint%20Temporal%20Branching">Ask me about this <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Disjoint%20Temporal%20Branching">Ask me about this</a>
       </div>
     </dialog>
 
     <dialog class="case" id="case-norra" aria-labelledby="case-norra-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">PRODUCT · ROBOTICS</p>
+        <p class="case-kicker">Robotics product</p>
         <h3 id="case-norra-title">Meet Norra, your smart receptionist</h3>
         <p class="case-lead">A bilingual (German / English) receptionist app for the Orionstar GreetingBot Nova robot.</p>
         <div class="case-grid">
@@ -748,8 +691,8 @@
         </div>
         <div class="tag-row"><span>FastAPI</span><span>Python</span><span>AgentOS</span><span>Microsoft 365</span><span>Conversational AI</span></div>
         <div class="case-actions">
-          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Norra%20receptionist%20robot">Ask me about this <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline button-github" href="https://github.com/Amjad-MA5/robot-app-v2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Norra%20receptionist%20robot">Ask me about this</a>
+          <a class="button button-outline button-github" href="https://github.com/Amjad-MA5/robot-app-v2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub</a>
         </div>
       </div>
     </dialog>
@@ -757,7 +700,7 @@
     <dialog class="case" id="case-passport" aria-labelledby="case-passport-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">ABB · SINCE APR 2025 · SHIPPED</p>
+        <p class="case-kicker">ABB, since Apr 2025</p>
         <h3 id="case-passport-title">A clearer view of a product’s life</h3>
         <p class="case-lead">The digital framework for an Asset Administration Shell (AAS) based product passport that supports sustainable machine development.</p>
         <div class="case-grid">
@@ -766,14 +709,14 @@
           <div><h4>Outcome</h4><p>Now used by ABB’s automation team. Since November 2026, I’ve been adding new features for the automation team and industrial design experts, and integrating more data sources.</p></div>
         </div>
         <div class="tag-row"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>Microsoft Azure</span><span>Azure OpenAI</span><span>Asset Administration Shell</span><span>UX</span></div>
-        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=ABB%20product%20passport">Ask me about this <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=ABB%20product%20passport">Ask me about this</a>
       </div>
     </dialog>
 
     <dialog class="case" id="case-hmi" aria-labelledby="case-hmi-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">PTW, TU DARMSTADT · OCT 2024 — MAR 2025</p>
+        <p class="case-kicker">PTW, TU Darmstadt, Oct 2024 – Mar 2025</p>
         <h3 id="case-hmi-title">Talk to the machine</h3>
         <p class="case-lead">An LLM-based assistant for the HMI of an industrial machine, so operators can work in plain language.</p>
         <div class="case-grid">
@@ -782,14 +725,14 @@
           <div><h4>Why it matters</h4><p>It lowers the expertise needed to operate industrial equipment safely.</p></div>
         </div>
         <div class="tag-row"><span>LLMs</span><span>RAG</span><span>G-code</span><span>Industrial AI</span></div>
-        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=LLM%20machine%20HMI">Ask me about this <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=LLM%20machine%20HMI">Ask me about this</a>
       </div>
     </dialog>
 
     <dialog class="case" id="case-desvio" aria-labelledby="case-desvio-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">PRODUCT · CONSTRUCTION · TEAM PROJECT</p>
+        <p class="case-kicker">Team project for construction</p>
         <h3 id="case-desvio-title">Desvio: catching errors in construction bills</h3>
         <p class="case-lead">An integrity workbench that checks construction bills of quantities for errors, whatever format they arrive in.</p>
         <div class="case-grid">
@@ -799,8 +742,8 @@
         </div>
         <div class="tag-row"><span>FastAPI</span><span>Python</span><span>React</span><span>TypeScript</span><span>Document extraction</span><span>GAEB</span></div>
         <div class="case-actions">
-          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Desvio%20integrity%20workbench">Ask me about this <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline button-github" href="https://github.com/AminDaryan/tabular-integrity-workbench" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Desvio%20integrity%20workbench">Ask me about this</a>
+          <a class="button button-outline button-github" href="https://github.com/AminDaryan/tabular-integrity-workbench" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub</a>
         </div>
       </div>
     </dialog>
@@ -808,7 +751,7 @@
     <dialog class="case" id="case-planner" aria-labelledby="case-planner-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">PRODUCT · WEB &amp; MOBILE</p>
+        <p class="case-kicker">Web and mobile product</p>
         <h3 id="case-planner-title">A calmer way to plan a semester</h3>
         <p class="case-lead">A course registration and study-planning tool for university students, on web and mobile.</p>
         <div class="case-grid">
@@ -818,8 +761,8 @@
         </div>
         <div class="tag-row"><span>React</span><span>Kotlin</span><span>Rule-based AI</span><span>Mobile</span></div>
         <div class="case-actions">
-          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Course%20planning%20tool">Ask me about this <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline button-github" href="https://github.com/csesdp22/sdp2223-06-m" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Course%20planning%20tool">Ask me about this</a>
+          <a class="button button-outline button-github" href="https://github.com/csesdp22/sdp2223-06-m" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github" /></svg>View on GitHub</a>
         </div>
       </div>
     </dialog>
@@ -827,7 +770,7 @@
     <dialog class="case" id="case-fl" aria-labelledby="case-fl-title">
       <div class="case-inner">
         <button class="case-close" type="button" aria-label="Close case study">×</button>
-        <p class="case-kicker">RESEARCH · QATAR UNIVERSITY</p>
+        <p class="case-kicker">Research at Qatar University</p>
         <h3 id="case-fl-title">Learning together, keeping data private</h3>
         <p class="case-lead">Two research tracks on federated learning, where models learn across devices without centralizing sensitive data.</p>
         <div class="case-grid">
@@ -836,7 +779,7 @@
           <div><h4>Takeaway</h4><p>Privacy and performance don’t have to be a trade-off.</p></div>
         </div>
         <div class="tag-row"><span>Federated learning</span><span>IoT</span><span>Healthcare AI</span><span>Power systems</span></div>
-        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Federated%20learning%20research">Ask me about this <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" href="mailto:amjadshukkoor@gmail.com?subject=Federated%20learning%20research">Ask me about this</a>
       </div>
     </dialog>
 

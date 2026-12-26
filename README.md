@@ -7,6 +7,8 @@ Personal portfolio of Muhammed Amjad Abdushakkoor, AI & software engineer in Dar
 ## What's here
 
 - `index.html`, `styles.css`, `script.js`: the portfolio site, in English and German.
+- `hero-graph.js`: the interactive graph in the hero. It is built from the project cards: `data-graph` on a card names its node, and the card's tags become the tools it connects to.
+- `agent-run.js`: plays the agentic development illustration. Its stops are plain HTML in `index.html`.
 - `card.html`, `card-assets/`: a digital business card with a LinkedIn QR code, a downloadable contact (`.vcf`) and offline support through `card-sw.js`.
 - `Resume - latest.pdf`: the CV linked from the site.
 
