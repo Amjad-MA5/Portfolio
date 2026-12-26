@@ -14,87 +14,7 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   const easeOut = (value) => 1 - (1 - value) ** 3;
 
-  // ---------- Data, read from the project cards
-  const nodes = [];
-  const edges = [];
-  const byKey = new Map();
-  const addNode = (key, kind, name) => {
-    if (!byKey.has(key)) {
-      const node = { key, kind, name, degree: 0, lit: 0, isLit: false, labelAlpha: 0, labelShift: 0, side: 1, ping: 1 };
-      byKey.set(key, node);
-      nodes.push(node);
-    }
-    return byKey.get(key);
-  };
-  const connect = (from, to) => {
-    from.degree += 1;
-    to.degree += 1;
-    edges.push({ from, to, draw: 1, glow: 0, delay: 0, isLit: false, reversed: false, phase: (edges.length * 0.37) % 1 });
-  };
-  document.querySelectorAll(".project-card[data-graph]").forEach((card) => {
-    const project = addNode(card.querySelector(".read-more").getAttribute("href").slice(1), "project", card.dataset.graph);
-    if (card.dataset.graphOrg) connect(addNode(`org:${card.dataset.graphOrg}`, "org", card.dataset.graphOrg), project);
-    card.querySelectorAll(".tag-row span").forEach((tag) => {
-      const name = tag.textContent.trim();
-      connect(project, addNode(`tool:${name}`, "tool", name));
-    });
-  });
-
-  // ---------- Layout: a small force simulation in 3D, the same on every visit
-  nodes.forEach((node, index) => {
-    const y = 1 - (2 * (index + 0.5)) / nodes.length;
-    const ring = Math.sqrt(1 - y * y);
-    Object.assign(node, { x: Math.cos(index * 2.4) * ring, y, z: Math.sin(index * 2.4) * ring });
-  });
-  for (let step = 0; step < 320; step += 1) {
-    const heat = 0.09 * (1 - step / 320);
-    nodes.forEach((node) => {
-      node.fx = -node.x * 0.55;
-      node.fy = -node.y * 0.55;
-      node.fz = -node.z * 0.55;
-    });
-    for (let a = 0; a < nodes.length; a += 1) {
-      for (let b = a + 1; b < nodes.length; b += 1) {
-        const one = nodes[a];
-        const two = nodes[b];
-        const dx = one.x - two.x;
-        const dy = one.y - two.y;
-        const dz = one.z - two.z;
-        const force = 0.05 / (dx * dx + dy * dy + dz * dz + 0.01) ** 1.5;
-        one.fx += dx * force; one.fy += dy * force; one.fz += dz * force;
-        two.fx -= dx * force; two.fy -= dy * force; two.fz -= dz * force;
-      }
-    }
-    edges.forEach(({ from, to }) => {
-      const dx = to.x - from.x;
-      const dy = to.y - from.y;
-      const dz = to.z - from.z;
-      const pull = (Math.hypot(dx, dy, dz) - 0.5) * 0.9;
-      from.fx += dx * pull; from.fy += dy * pull; from.fz += dz * pull;
-      to.fx -= dx * pull; to.fy -= dy * pull; to.fz -= dz * pull;
-    });
-    nodes.forEach((node) => {
-      node.x += clamp(node.fx, -1, 1) * heat;
-      node.y += clamp(node.fy, -1, 1) * heat;
-      node.z += clamp(node.fz, -1, 1) * heat;
-    });
-  }
-  const reach = Math.max(...nodes.map((node) => Math.hypot(node.x, node.y, node.z)));
-  nodes.forEach((node) => {
-    // Projects sit on an outer shell; shared tools stay near the core.
-    const length = Math.hypot(node.x, node.y, node.z) || 1;
-    const radius = node.kind === "tool" ? (length / reach) ** 0.8 : clamp(length / reach, 0.72, 0.95);
-    node.x *= radius / length;
-    node.y *= radius / length;
-    node.z *= radius / length;
-  });
-  edges.forEach((edge) => {
-    // Bow each connection away from the core.
-    const mid = ["x", "y", "z"].map((axis) => (edge.from[axis] + edge.to[axis]) / 2);
-    const length = Math.hypot(...mid) || 1;
-    const span = Math.hypot(edge.from.x - edge.to.x, edge.from.y - edge.to.y, edge.from.z - edge.to.z);
-    edge.bend = { x: mid[0] + (mid[0] / length) * span * 0.32, y: mid[1] + (mid[1] / length) * span * 0.32, z: mid[2] + (mid[2] / length) * span * 0.32 };
-  });
+  const { nodes, edges, byKey } = heroGraphModel(document.querySelectorAll(".project-card[data-graph]"));
 
   // ---------- Pre-rendered spheres, lit from the top left
   const makeSphere = (light, base, shade) => {
@@ -481,4 +401,94 @@ function createHeroGraph(canvas, { animate, translate, onOpen }) {
       window.cancelAnimationFrame(frame);
     },
   };
+}
+
+// The graph itself, without the drawing: what is connected to what, and where it sits.
+// First Light (first-light/) ends on this same graph, so it uses this too.
+function heroGraphModel(cards) {
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+
+  // ---------- Data, read from the project cards
+  const nodes = [];
+  const edges = [];
+  const byKey = new Map();
+  const addNode = (key, kind, name) => {
+    if (!byKey.has(key)) {
+      const node = { key, kind, name, degree: 0, lit: 0, isLit: false, labelAlpha: 0, labelShift: 0, side: 1, ping: 1 };
+      byKey.set(key, node);
+      nodes.push(node);
+    }
+    return byKey.get(key);
+  };
+  const connect = (from, to) => {
+    from.degree += 1;
+    to.degree += 1;
+    edges.push({ from, to, draw: 1, glow: 0, delay: 0, isLit: false, reversed: false, phase: (edges.length * 0.37) % 1 });
+  };
+  cards.forEach((card) => {
+    const project = addNode(card.querySelector(".read-more").getAttribute("href").slice(1), "project", card.dataset.graph);
+    if (card.dataset.graphOrg) connect(addNode(`org:${card.dataset.graphOrg}`, "org", card.dataset.graphOrg), project);
+    card.querySelectorAll(".tag-row span").forEach((tag) => {
+      const name = tag.textContent.trim();
+      connect(project, addNode(`tool:${name}`, "tool", name));
+    });
+  });
+
+  // ---------- Layout: a small force simulation in 3D, the same on every visit
+  nodes.forEach((node, index) => {
+    const y = 1 - (2 * (index + 0.5)) / nodes.length;
+    const ring = Math.sqrt(1 - y * y);
+    Object.assign(node, { x: Math.cos(index * 2.4) * ring, y, z: Math.sin(index * 2.4) * ring });
+  });
+  for (let step = 0; step < 320; step += 1) {
+    const heat = 0.09 * (1 - step / 320);
+    nodes.forEach((node) => {
+      node.fx = -node.x * 0.55;
+      node.fy = -node.y * 0.55;
+      node.fz = -node.z * 0.55;
+    });
+    for (let a = 0; a < nodes.length; a += 1) {
+      for (let b = a + 1; b < nodes.length; b += 1) {
+        const one = nodes[a];
+        const two = nodes[b];
+        const dx = one.x - two.x;
+        const dy = one.y - two.y;
+        const dz = one.z - two.z;
+        const force = 0.05 / (dx * dx + dy * dy + dz * dz + 0.01) ** 1.5;
+        one.fx += dx * force; one.fy += dy * force; one.fz += dz * force;
+        two.fx -= dx * force; two.fy -= dy * force; two.fz -= dz * force;
+      }
+    }
+    edges.forEach(({ from, to }) => {
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const dz = to.z - from.z;
+      const pull = (Math.hypot(dx, dy, dz) - 0.5) * 0.9;
+      from.fx += dx * pull; from.fy += dy * pull; from.fz += dz * pull;
+      to.fx -= dx * pull; to.fy -= dy * pull; to.fz -= dz * pull;
+    });
+    nodes.forEach((node) => {
+      node.x += clamp(node.fx, -1, 1) * heat;
+      node.y += clamp(node.fy, -1, 1) * heat;
+      node.z += clamp(node.fz, -1, 1) * heat;
+    });
+  }
+  const reach = Math.max(...nodes.map((node) => Math.hypot(node.x, node.y, node.z)));
+  nodes.forEach((node) => {
+    // Projects sit on an outer shell; shared tools stay near the core.
+    const length = Math.hypot(node.x, node.y, node.z) || 1;
+    const radius = node.kind === "tool" ? (length / reach) ** 0.8 : clamp(length / reach, 0.72, 0.95);
+    node.x *= radius / length;
+    node.y *= radius / length;
+    node.z *= radius / length;
+  });
+  edges.forEach((edge) => {
+    // Bow each connection away from the core.
+    const mid = ["x", "y", "z"].map((axis) => (edge.from[axis] + edge.to[axis]) / 2);
+    const length = Math.hypot(...mid) || 1;
+    const span = Math.hypot(edge.from.x - edge.to.x, edge.from.y - edge.to.y, edge.from.z - edge.to.z);
+    edge.bend = { x: mid[0] + (mid[0] / length) * span * 0.32, y: mid[1] + (mid[1] / length) * span * 0.32, z: mid[2] + (mid[2] / length) * span * 0.32 };
+  });
+
+  return { nodes, edges, byKey };
 }

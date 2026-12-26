@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>First Light — Muhammed Amjad</title>
+    <meta name="description" content="A small spark, a sleeping world, and everything it wakes. A short interactive film by Muhammed Amjad, AI and software engineer." />
+    <meta name="author" content="Muhammed Amjad Abdushakkoor" />
+    <meta name="theme-color" content="#0b0908" />
+    <link rel="canonical" href="https://muhammed-amjad.vercel.app/first-light" />
+    <!-- Link previews. og:image must be an absolute URL. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://muhammed-amjad.vercel.app/first-light" />
+    <meta property="og:title" content="First Light — Muhammed Amjad" />
+    <meta property="og:description" content="A small spark, a sleeping world, and everything it wakes. Best with sound." />
+    <meta property="og:image" content="https://muhammed-amjad.vercel.app/first-light/preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The title First Light above a miniature paper world at night, with a lit town, a stage, a windmill and a factory" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/HD_logo_gold_V2.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@1&family=Manrope:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/first-light/first-light.css" />
+    <link rel="modulepreload" href="/first-light/copy.js" />
+    <link rel="modulepreload" href="/first-light/geometry.js" />
+    <link rel="modulepreload" href="/first-light/sound.js" />
+    <link rel="modulepreload" href="/first-light/constellation.js" />
+    <script src="/hero-graph.js" defer></script>
+    <script type="module" src="/first-light/main.js"></script>
+  </head>
+  <body data-scene="loading">
+    <canvas class="world" aria-hidden="true"></canvas>
+    <div class="still" aria-hidden="true" hidden></div>
+    <canvas class="stars" aria-hidden="true"></canvas>
+
+    <header class="bar">
+      <a class="bar-item" id="back" href="/" data-copy="back">Back to site</a>
+      <div class="bar-end">
+        <button class="bar-item" id="sound" type="button" data-copy="mute" hidden>Mute</button>
+        <button class="bar-item" id="skip" type="button" data-copy="skip" hidden>Skip to the reveal</button>
+        <button class="bar-item" id="language" type="button" aria-label="Switch language to German" data-copy="language">DE</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="opening" aria-labelledby="title">
+        <div class="rise"><h1 id="title" data-copy="title">First Light</h1></div>
+        <div class="horizon" role="progressbar" aria-label="Loading"></div>
+        <button class="enter" id="enter" type="button" data-copy="enter" disabled>Enter</button>
+      </section>
+
+      <p class="sr-only" id="about" data-copy="about"></p>
+      <nav class="places" aria-describedby="about" inert></nav>
+      <div class="caption" aria-live="polite"></div>
+
+      <section class="reveal" aria-labelledby="headline" inert>
+        <div class="reveal-copy">
+          <h2 id="headline" tabindex="-1"><span></span> <span></span> <span class="serif"></span></h2>
+          <div class="reveal-actions">
+            <a class="button button-solid" href="/#contact" data-copy="talk">Let’s talk</a>
+            <button class="button" id="replay" type="button" data-copy="replay">Replay</button>
+            <a class="button" id="home" href="/" data-copy="back">Back to site</a>
+          </div>
+        </div>
+        <div class="reveal-stage"></div>
+        <nav class="lights"></nav>
+      </section>
+    </main>
+
+    <noscript>
+      <style>.opening, .bar-end { display: none; } .plain { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; padding: 80px 32px; text-align: center; } .plain a { padding: 12px; text-decoration: underline; text-underline-offset: 4px; }</style>
+      <div class="plain">
+        <p>First Light needs JavaScript. Everything it leads to is on the main site:</p>
+        <a href="/#work">Selected work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#contact">Let’s talk</a>
+      </div>
+    </noscript>
+  </body>
+</html>

@@ -70,6 +70,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .nav-links a.is-current:not(.nav-contact) { color: var(--accent); }
 .nav-links .nav-contact { padding: 11px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); }
 .nav-links .nav-contact:hover { background: var(--accent); color: var(--paper); }
+/* The way into First Light: a small ember that flares when you reach for it */
+.nav-links .nav-first-light { display: inline-flex; align-items: center; gap: 9px; color: #f5c39c; text-shadow: 0 0 16px rgb(255 150 80 / 45%); }
+.nav-first-light::before { width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle, #fff0d6 12%, #ffb067 55%, #ee7c40); box-shadow: 0 0 8px 1px rgb(255 150 80 / 75%), 0 0 20px 3px rgb(255 120 60 / 35%); content: ""; animation: ember 4.2s ease-in-out infinite; transition: scale var(--base) var(--ease); }
+.nav-first-light:hover::before { scale: 1.35; }
+.nav-links .nav-first-light:hover { color: #ffd9b8; }
+@keyframes ember { 50% { opacity: .68; } }
 .menu-toggle { display: none; }
 
 /* ---------- Hero ---------- */
@@ -652,10 +658,10 @@ body::after {
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1160px) {
+@media (max-width: 1240px) {
   .nav-links { gap: 22px; }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   .nav { min-height: 66px; }
   .menu-toggle { display: flex; width: 44px; height: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; cursor: pointer; }
   .menu-toggle span:not(.sr-only) { width: 16px; height: 1.5px; background: var(--ink); transition: transform .2s ease; }
@@ -666,6 +672,8 @@ body::after {
   .nav-links > a { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .nav-links a:not(.nav-contact, .nav-cv)::after { display: none; }
   .nav-links .nav-contact { align-self: flex-start; margin-top: 14px; padding: 12px 20px; border-bottom: 0; }
+}
+@media (max-width: 1020px) {
   .contact-cards { grid-template-columns: 1fr 1fr; }
   .hero { grid-template-columns: 1fr .85fr; }
   .expertise-grid { grid-template-columns: 1fr; }

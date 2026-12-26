@@ -442,6 +442,12 @@ const normalizeText = (value) => value.replace(/\s+/g, " ").trim();
 function applyLanguage(language) {
   currentLanguage = language;
   document.documentElement.lang = language;
+  // First Light opens in the language chosen here, and the other way round.
+  try {
+    window.sessionStorage.setItem("language", language);
+  } catch { /* private browsing: the choice simply is not kept */ }
+  const firstLight = document.querySelector(".nav-first-light");
+  if (firstLight) firstLight.href = language === "de" ? "/first-light?lang=de" : "/first-light";
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
@@ -553,8 +559,21 @@ document.querySelectorAll("dialog.case").forEach((dialog) => {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => lastTrigger?.focus());
+  dialog.addEventListener("close", () => {
+    if (window.location.hash === `#${dialog.id}`) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    lastTrigger?.focus();
+  });
 });
+// A link such as /#case-raven opens that case study, with its card behind it.
+const openLinkedCase = () => {
+  const dialog = window.location.hash.startsWith("#case-") && document.getElementById(window.location.hash.slice(1));
+  if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+  const link = document.querySelector(`.read-more[href="#${dialog.id}"]`);
+  link?.scrollIntoView({ block: "center", behavior: "instant" });
+  openCase(dialog, link);
+};
+openLinkedCase();
+window.addEventListener("hashchange", openLinkedCase);
 
 // Copy email
 const toast = document.querySelector(".toast");
@@ -703,3 +722,13 @@ if (prefersMotion && "IntersectionObserver" in window) {
   );
   document.querySelectorAll("main h2, .about-photo").forEach((element) => titleObserver.observe(element));
 }
+
+// Keep the language that was chosen earlier in this tab, here or in First Light.
+const restoreLanguage = () => {
+  try {
+    const language = window.sessionStorage.getItem("language");
+    if (["en", "de"].includes(language) && language !== currentLanguage) applyLanguage(language);
+  } catch { /* private browsing */ }
+};
+restoreLanguage();
+window.addEventListener("pageshow", (event) => event.persisted && restoreLanguage());
