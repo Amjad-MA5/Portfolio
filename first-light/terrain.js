@@ -13,7 +13,7 @@ export const SITES = {
   drone: { x: -8.7, z: -2.4, sheet: 6, flat: 1.7, blend: 3.2 },
   robot: { x: -5.5, z: 6.9, sheet: 4, flat: 1.7, blend: 3 },
   city: { x: 8.9, z: -2.7, sheet: 5, flat: 2.75, blend: 4 },
-  stage: { x: 0.3, z: -8.8, sheet: 5, flat: 1.25, blend: 1.3 },
+  passport: { x: 0.3, z: -8.8, sheet: 5, flat: 1.25, blend: 1.3 },
   pond: { x: 0.7, z: 4.6, sheet: 3, flat: 1.25, blend: 2.1 },
 };
 
@@ -33,7 +33,7 @@ export const ROADS = [
   road(SITES.start, [-4.6, 0.6], [-7.4, -2.3], "drone"),
   road(SITES.start, [-2, 5.2], [-4.6, 7.3], "robot"),
   road(SITES.start, [4.2, 0.6], [6.4, -2.2], "city"),
-  road(SITES.start, [-1.4, -3.6], [0.1, -6], "stage"),
+  road(SITES.start, [-1.4, -3.6], [0.1, -6], "passport"),
 ];
 
 // The box within which each road shapes the ground
@@ -83,14 +83,14 @@ export async function createTerrain({ detail, mapSize, breathe }) {
       const [distance, along] = nearestOnRoad(points, x, z);
       if (distance < 1.2) h = mix(h, (mix(from, to, smoothstep(0.15, 0.85, along)) + 0.5) * SHEET, smoothstep(1.2, 0.3, distance));
     }
-    // The stage sits in a small amphitheatre whose rows are the contour lines themselves.
-    const { stage } = SITES;
-    const fromStage = Math.hypot(x - stage.x, z - stage.z);
-    if (fromStage < 4.4) {
-      const front = smoothstep(-0.5, 0.9, z - stage.z);
-      const rows = (stage.sheet + 0.5 + clamp((fromStage - 1.42) / 0.37, 0, 5)) * SHEET;
-      const lane = smoothstep(0.16, 0.34, Math.abs(x - stage.x + (z - stage.z - 2.4) * 0.05));
-      h = mix(h, mix((stage.sheet + 0.5) * SHEET, rows, lane), front * smoothstep(4.2, 3.2, fromStage));
+    // The passport sits in a small amphitheatre whose rows are the contour lines themselves.
+    const { passport } = SITES;
+    const away = Math.hypot(x - passport.x, z - passport.z);
+    if (away < 4.4) {
+      const front = smoothstep(-0.5, 0.9, z - passport.z);
+      const rows = (passport.sheet + 0.5 + clamp((away - 1.42) / 0.37, 0, 5)) * SHEET;
+      const lane = smoothstep(0.16, 0.34, Math.abs(x - passport.x + (z - passport.z - 2.4) * 0.05));
+      h = mix(h, mix((passport.sheet + 0.5) * SHEET, rows, lane), front * smoothstep(4.2, 3.2, away));
     }
     for (const site of Object.values(SITES)) {
       const distance = Math.hypot(x - site.x, z - site.z);
@@ -267,7 +267,7 @@ export async function createTerrain({ detail, mapSize, breathe }) {
   disc(0, 0, 0.56, "rgb(150 134 120)");
   disc(0, 0, 0.2, "rgb(188 172 156)");
   // Aprons in front of the places
-  for (const [key, radius] of [["arm", 1.75], ["robot", 1.35], ["stage", 1.36], ["drone", 1.3]]) {
+  for (const [key, radius] of [["arm", 1.75], ["robot", 1.35], ["passport", 1.36], ["drone", 1.3]]) {
     const { x, z } = SITES[key];
     disc(x, z, radius, "rgb(168 152 137)");
     pen.strokeStyle = "rgb(226 212 196 / 55%)";

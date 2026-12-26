@@ -18,8 +18,9 @@ export function createConstellation(canvas, { cards, animate }) {
   const context = canvas.getContext("2d");
   const { nodes, edges, byKey } = window.heroGraphModel(cards);
 
-  // ---------- Two lights the homepage graph does not have: the stage, and the visitor's own
-  // spark in the middle, joined to everything it woke.
+  // ---------- One light the homepage graph does not have: the visitor's own spark in the middle,
+  // joined to everything it woke. (The places are all projects; if the homepage could not be
+  // read, they are added here.)
   const place = {};
   Object.entries(LINKS).forEach(([name, key]) => {
     let node = byKey.get(key);

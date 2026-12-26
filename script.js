@@ -37,7 +37,8 @@ const germanTranslations = {
   "Highlights": "Highlights",
   "3 roles in industrial AI since 2025": "3 Stationen im Bereich industrielle KI seit 2025",
   "1st place at hackathons in 2026": "1. Platz bei Hackathons 2026",
-  "TEDx registrations, via a site I led": "TEDx-Anmeldungen über eine von mir geleitete Website",
+  "1.0": "1,0",
+  "Thesis at ABB, the top grade in Germany": "Masterarbeit bei ABB, die Bestnote",
   "Members in a community I founded": "Mitglieder in einer von mir gegründeten Community",
   "Where I can add value to your team from day one, and where I’ve already done it.": "So kann ich dein Team vom ersten Tag an unterstützen – und habe es bereits getan.",
   "LLM systems that stay grounded": "LLM-Systeme mit fundierter Basis",
@@ -120,7 +121,7 @@ const germanTranslations = {
   "Experience": "Berufserfahrung",
   "Different teams, big questions and a common thread: making technology work better for people.": "Unterschiedliche Teams, große Fragen und ein roter Faden: Technologie soll Menschen besser unterstützen.",
   "Thesis Student Worker": "Masterand",
-  "Completed my Master’s thesis: built an orchestrator-based agentic framework that links multiple data sources for grounded, aggregated answers, and designed the Neo4j knowledge graph behind it, served through a Python FastAPI backend. Part of an LLM-enhanced Asset Administration Shell, developed with Azure DevOps.": "Meine Masterarbeit ist abgeschlossen: Ich habe ein agentisches Framework mit Orchestrator entwickelt, das mehrere Datenquellen für fundierte, zusammengeführte Antworten verknüpft, und den zugrunde liegenden Neo4j-Wissensgraphen entworfen, bereitgestellt über ein Python-FastAPI-Backend. Teil einer LLM-erweiterten Asset Administration Shell, entwickelt mit Azure DevOps.",
+  "Completed my Master’s thesis with a 1.0, the top grade in Germany: built an orchestrator-based agentic framework that links multiple data sources for grounded, aggregated answers, and designed the Neo4j knowledge graph behind it, served through a Python FastAPI backend. Part of an LLM-enhanced Asset Administration Shell, developed with Azure DevOps.": "Meine Masterarbeit ist mit der Bestnote 1,0 abgeschlossen: Ich habe ein agentisches Framework mit Orchestrator entwickelt, das mehrere Datenquellen für fundierte, zusammengeführte Antworten verknüpft, und den zugrunde liegenden Neo4j-Wissensgraphen entworfen, bereitgestellt über ein Python-FastAPI-Backend. Teil einer LLM-erweiterten Asset Administration Shell, entwickelt mit Azure DevOps.",
   "Back on the product-passport framework after my thesis, adding new features for ABB’s automation team and industrial design experts. I deploy and maintain it on Microsoft Azure (App Service, Storage Account, Azure OpenAI) with FastAPI and TypeScript, integrating different data sources.": "Nach meiner Masterarbeit arbeite ich wieder am Produktpass-Framework und erweitere es um neue Funktionen für das ABB-Automatisierungsteam und Fachleute aus dem Industriedesign. Ich stelle die Anwendung auf Microsoft Azure (App Service, Storage Account, Azure OpenAI) mit FastAPI und TypeScript bereit, betreue sie und binde verschiedene Datenquellen an.",
   "Designed, built and deployed the digital framework for an AAS-based product passport on Microsoft Azure, supporting sustainable machine development; now used by ABB’s automation team. Worked across teams to align interaction design with Industry 4.0 and sustainability standards.": "Ich habe das digitale Framework eines AAS-basierten Produktpasses für eine nachhaltige Maschinenentwicklung entworfen, umgesetzt und auf Microsoft Azure bereitgestellt. Es wird heute vom ABB-Automatisierungsteam genutzt. Teamübergreifend habe ich die Bedienung an Industrie-4.0- und Nachhaltigkeitsstandards ausgerichtet.",
   "Developed an LLM-based assistant for an industrial machine’s HMI, enabling natural-language control through generated G-code and retrieval of machine information for end users.": "Ich habe einen LLM-basierten Assistenten für die Bedienoberfläche einer Industriemaschine entwickelt. Er ermöglicht die Steuerung in natürlicher Sprache über generierten G-Code und den Abruf von Maschineninformationen.",
@@ -181,7 +182,7 @@ const germanTranslations = {
   "A Neo4j knowledge graph as the project’s knowledge base, served through a Python FastAPI backend": "Ein Neo4j-Wissensgraph als Wissensbasis des Projekts, bereitgestellt über ein Python-FastAPI-Backend",
   "An LLM on its own can’t be trusted with industrial asset data. Answers need to come from real sources, often several at once.": "Ein LLM allein ist für Daten zu Industrieanlagen nicht verlässlich genug. Antworten müssen aus echten Quellen stammen – oft aus mehreren zugleich.",
   "Contributions to an LLM-enhanced Asset Administration Shell (AAS) environment, developed with Azure DevOps": "Beiträge zu einer LLM-erweiterten Asset Administration Shell (AAS), entwickelt mit Azure DevOps",
-  "Completed as my Master’s thesis at ABB.": "Abgeschlossen als Masterarbeit bei ABB.",
+  "Completed as my Master’s thesis at ABB and graded 1.0, the top grade in Germany.": "Abgeschlossen als Masterarbeit bei ABB und mit der Bestnote 1,0 bewertet.",
   "AGENTIC AI": "AGENTISCHE KI",
   "MASTER’S THESIS": "MASTERARBEIT",
   "COMPLETED": "ABGESCHLOSSEN",
@@ -356,10 +357,9 @@ const germanTranslations = {
   "Interactive graph of projects and the tools behind them": "Interaktiver Graph der Projekte und der eingesetzten Technologien",
   "Semester planner": "Semesterplaner",
   "Learning together": "Gemeinsam lernen",
-  "Master’s thesis": "Masterarbeit",
   "Product passport": "Produktpass",
   "or": "oder",
-  "Agentic AI, Master’s thesis": "Agentische KI, Masterarbeit",
+  "Agentic AI, Master’s thesis graded 1.0": "Agentische KI, Masterarbeit mit Note 1,0",
   "Computer vision, hackathon winner": "Computer Vision, Hackathon-Sieger",
   "Knowledge graphs, LLM extraction": "Wissensgraphen, LLM-Extraktion",
   "Browser extension, on-device AI": "Browser-Erweiterung, KI auf dem Gerät",
@@ -529,6 +529,9 @@ filterButtons.forEach((button) => {
       projectCards.forEach((card) => {
         card.hidden = filter !== "all" && card.dataset.category !== filter;
       });
+      const row = document.querySelector(".project-grid");
+      row?.scrollTo({ left: 0, behavior: "instant" });
+      row?.dispatchEvent(new Event("scroll"));
     };
     // Let the cards glide to their new places where the browser can do it.
     if (prefersMotion && document.startViewTransition) {
@@ -538,6 +541,59 @@ filterButtons.forEach((button) => {
     }
   });
 });
+
+// On phones the cards are swiped sideways: show which one of how many is in view.
+document.querySelectorAll(".swipe-count").forEach((count) => {
+  const row = count.previousElementSibling;
+  const update = () => {
+    const total = [...row.children].filter((card) => !card.hidden).length;
+    const range = row.scrollWidth - row.clientWidth;
+    const at = range > 0 ? Math.min(1, Math.max(0, row.scrollLeft / range)) : 0;
+    count.style.setProperty("--at", at);
+    count.style.setProperty("--of", total);
+    count.textContent = `${Math.round(at * (total - 1)) + 1} / ${total}`;
+  };
+  let frame = 0;
+  row.addEventListener("scroll", () => {
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(update);
+  }, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(row);
+  else update();
+  // Tabbing to a card brings the whole card into view, not just its link.
+  row.addEventListener("focusin", (event) => {
+    if (row.scrollWidth <= row.clientWidth || !event.target.matches(":focus-visible")) return;
+    const card = [...row.children].find((child) => child.contains(event.target));
+    const offset = card.getBoundingClientRect().left - row.getBoundingClientRect().left - parseFloat(getComputedStyle(row).paddingLeft);
+    row.scrollTo({ left: row.scrollLeft + offset, behavior: "instant" });
+  });
+});
+
+// On phones each role in the timeline opens on tap; the current one starts open.
+const phone = window.matchMedia("(max-width: 760px)");
+const roleTitles = document.querySelectorAll(".timeline-entry h3");
+const setRoleToggles = () => {
+  roleTitles.forEach((title, index) => {
+    const toggle = title.querySelector(".timeline-toggle");
+    if (phone.matches === Boolean(toggle)) return;
+    if (toggle) {
+      toggle.replaceWith(...toggle.childNodes);
+      return;
+    }
+    const text = title.closest(".timeline-content").querySelector(":scope > p");
+    text.id ||= `role-${index}`;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "timeline-toggle";
+    button.setAttribute("aria-expanded", String(index === 0));
+    button.setAttribute("aria-controls", text.id);
+    button.append(...title.childNodes);
+    button.addEventListener("click", () => button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true")));
+    title.append(button);
+  });
+};
+setRoleToggles();
+phone.addEventListener("change", setRoleToggles);
 
 // Case study dialogs
 let lastTrigger = null;
@@ -569,7 +625,7 @@ const openLinkedCase = () => {
   const dialog = window.location.hash.startsWith("#case-") && document.getElementById(window.location.hash.slice(1));
   if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
   const link = document.querySelector(`.read-more[href="#${dialog.id}"]`);
-  link?.scrollIntoView({ block: "center", behavior: "instant" });
+  link?.scrollIntoView({ block: "center", inline: "start", behavior: "instant" });
   openCase(dialog, link);
 };
 openLinkedCase();

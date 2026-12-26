@@ -153,8 +153,8 @@ export async function createJourney(canvas, { lite, sound, constellation, onWake
   // ---------- The ember
   const hoverAt = (x, z) => {
     const overCity = smoothstep(4.4, 2.7, Math.hypot(x - SITES.city.x, z - SITES.city.z));
-    const overStage = smoothstep(1.5, 0.8, Math.hypot(x - SITES.stage.x, z - SITES.stage.z));
-    return Math.max(world.terrain.smoothHeight(x, z), 0.4) + 0.92 + overCity * 1.25 - overStage * 0.15;
+    const overMachine = smoothstep(1.5, 0.7, Math.hypot(x - SITES.passport.x, z - SITES.passport.z));
+    return Math.max(world.terrain.smoothHeight(x, z), 0.4) + 0.92 + overCity * 1.25 + overMachine * 0.45;
   };
   const spark = (x, y, z, vx, vy, vz, life, heat = 1) => {
     if (sparks.length < (lite ? 60 : 130)) sparks.push({ x, y, z, vx, vy, vz, life, age: 0, heat });
@@ -301,7 +301,7 @@ export async function createJourney(canvas, { lite, sound, constellation, onWake
     const ground = Math.max(world.terrain.smoothHeight(focus[0], focus[2]), 0.5) + 0.35;
     focus[1] += (ground - focus[1]) * ease(1.4, seconds);
     const arriving = mode === "arriving" ? 1 - softInOut(clamp((time - 0.5) / 4.4)) : 0;
-    const wide = attention?.name === "city" || attention?.name === "stage" ? 0.92 : 0.76;
+    const wide = attention?.name === "city" ? 0.92 : 0.76;
     const wanted = followDistance() * mix(1, wide, lean) * mix(1, 0.52, arriving);
     distance += (wanted - distance) * (mode === "arriving" ? 1 : ease(1.5, seconds));
     pitch = mix(PITCH, 0.66, arriving);
@@ -318,7 +318,6 @@ export async function createJourney(canvas, { lite, sound, constellation, onWake
     isGuided = false;
     world.state.call = 0;
     revealFrom = { focus: [...focus], distance, pitch, ember: [...ember] };
-    sound.setApplause(0);
     sound.reveal(REVEAL.land);
     onReveal();
   };
@@ -421,12 +420,12 @@ export async function createJourney(canvas, { lite, sound, constellation, onWake
       const glow = Math.min(1, mote.age * 2) * (0.6 + 0.4 * Math.sin(mote.age * 9 + mote.turn)) * smoothstep(0.6, 1.6, away);
       sprites.push([mote.x, mote.y, mote.z, 0.03, 3.4 * glow, 2.1 * glow, 0.9 * glow, 1], [mote.x, mote.y, mote.z, 0.24, 0.5 * glow, 0.26 * glow, 0.08 * glow, 0]);
     }
-    const { arm, stage } = world.places;
-    if (arm.isDrawing) {
-      sprites.push([...arm.tip, 0.3, 1.5, 0.8, 0.3, 0]);
-      if (Math.random() < seconds * 26) spark(...arm.tip, (Math.random() - 0.5) * 0.9, 0.3 + Math.random() * 0.6, (Math.random() - 0.5) * 0.9, 0.35 + Math.random() * 0.4);
-    }
-    if (stage.power > 0) sprites.push([...stage.lens, 0.55, 1.1 * stage.power, 0.85 * stage.power, 0.58 * stage.power, 0]);
+    // Both places that draw in light throw sparks from the tip.
+    [world.places.arm, world.places.passport].forEach(({ isDrawing, tip }) => {
+      if (!isDrawing) return;
+      sprites.push([...tip, 0.3, 1.5, 0.8, 0.3, 0]);
+      if (Math.random() < seconds * 26) spark(...tip, (Math.random() - 0.5) * 0.9, 0.3 + Math.random() * 0.6, (Math.random() - 0.5) * 0.9, 0.35 + Math.random() * 0.4);
+    });
     // Halos on the lamps
     world.lamps.forEach((lamp) => {
       const on = world.wake[lamp.group];
@@ -463,7 +462,6 @@ export async function createJourney(canvas, { lite, sound, constellation, onWake
       guide(seconds, isSteered);
       follow(seconds);
       world.update(seconds, clock, time > 1.2 || mode === "drifting" ? ember : null, events);
-      sound.setApplause(world.places.stage.applause ?? 0);
       const last = PLACES.every((name) => world.places[name].awake) && Math.min(...PLACES.map((name) => world.places[name].time - Math.min(world.places[name].duration + 0.7, 6.4)));
       if (last !== false && last >= 0) beginReveal();
     } else if (mode === "reveal") {

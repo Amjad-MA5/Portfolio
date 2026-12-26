@@ -91,7 +91,6 @@ const leave = (event) => {
   } else if (!event) window.location.assign("/");
 };
 $("#back").addEventListener("click", leave);
-$("#home").addEventListener("click", leave);
 
 // ---------- Scenes
 let constellation;

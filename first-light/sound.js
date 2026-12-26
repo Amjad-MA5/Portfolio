@@ -22,7 +22,7 @@ const TUNE = [
 ];
 const PULSE = [0, 2, 1, 3, 0, 2, 4, 3, 1, 2, 0, 3, 1, 4, 2, 3];
 const LADDER = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86, 88, 90];
-const LAYERS = ["base", "arm", "drone", "robot", "city", "stage"];
+const LAYERS = ["base", "arm", "drone", "robot", "city", "passport"];
 
 export function createSound() {
   let audio = null;
@@ -39,8 +39,6 @@ export function createSound() {
   let awake = 0;
   let crackle = 0;
   let nextCrackle = 0;
-  let clapping = 0;
-  let nextClap = 0;
   let finale = Infinity;
 
   // Everything slow is worked out while the page loads, so nothing stutters on "Enter".
@@ -91,7 +89,7 @@ export function createSound() {
       level.gain.value = 0;
       level.connect(dry);
       const send = audio.createGain();
-      send.gain.value = { base: 0.3, arm: 0.35, drone: 0.7, robot: 0.65, city: 0.55, stage: 0.45 }[name];
+      send.gain.value = { base: 0.3, arm: 0.35, drone: 0.7, robot: 0.65, city: 0.55, passport: 0.45 }[name];
       level.connect(send).connect(wet);
       return [name, level];
     }));
@@ -234,8 +232,8 @@ export function createSound() {
       hiss(at, { gain: 0.007, attack: 2.4, decay: 3.6, from: 520, to: 340, q: 0.6, out: layers.base });
       // Raven: wide air
       pad([chord.notes[2] + 12, chord.notes[4], chord.notes[5]], at, length, { gain: 0.036, cutoff: 800, open: 2700, detune: 11, attack: 2, out: layers.drone });
-      // The stage: strings
-      pad([chord.root + 12, chord.notes[1], chord.notes[2], chord.notes[3]], at, length, { gain: 0.036, cutoff: 760, open: 1900, detune: 7, attack: 0.9, out: layers.stage });
+      // The passport: strings
+      pad([chord.root + 12, chord.notes[1], chord.notes[2], chord.notes[3]], at, length, { gain: 0.036, cutoff: 760, open: 1900, detune: 7, attack: 0.9, out: layers.passport });
     }
     // The workshop: a small machine keeping time
     const pulse = PULSE[step % 16];
@@ -254,9 +252,9 @@ export function createSound() {
       chord.notes.slice(1).forEach((note, i) => bell(note, at + i * 0.028, { gain: 0.056 * quiet, decay: 2.6, ratio: 2, bite: 0.55, pan: (i - 2) * 0.2, out: layers.city }));
     }
     if ((step * 7 + chordIndex * 3) % 11 === 0) bell(chord.notes[(step * 5) % 6] + 24, at, { gain: 0.026, decay: 0.8, pan: Math.sin(step) * 0.7, out: layers.city });
-    // The stage: a heartbeat underneath
-    if (step % 16 === 0 || step % 16 === 10) thump(at, step % 16 ? 0.12 : 0.2, 84, 44, 0.42, layers.stage);
-    if (step % 8 === 4) hiss(at, { gain: 0.022, attack: 0.01, decay: 0.16, from: 2300, to: 1500, q: 0.7, out: layers.stage });
+    // The passport: a heartbeat underneath
+    if (step % 16 === 0 || step % 16 === 10) thump(at, step % 16 ? 0.12 : 0.2, 84, 44, 0.42, layers.passport);
+    if (step % 8 === 4) hiss(at, { gain: 0.022, attack: 0.01, decay: 0.16, from: 2300, to: 1500, q: 0.7, out: layers.passport });
   };
 
   const now = () => audio.currentTime;
@@ -282,10 +280,6 @@ export function createSound() {
       if (nextCrackle >= now()) hiss(nextCrackle, { gain: 0.004 + Math.random() * 0.012 * (0.35 + crackle), decay: 0.006 + Math.random() * 0.018, from: 1800 + Math.random() * 4200, q: 2.5, pan: Math.random() - 0.5 });
       nextCrackle = Math.max(nextCrackle, now()) + (0.05 + Math.random() * 0.34) / (0.45 + crackle * 1.6);
     }
-    while (nextClap < until) {
-      if (clapping > 0.05 && nextClap >= now()) hiss(nextClap, { gain: 0.016 * clapping * (0.4 + Math.random() * 0.6), decay: 0.03 + Math.random() * 0.03, from: 1000 + Math.random() * 900, q: 1.5, pan: Math.random() * 1.6 - 0.8, out: wet });
-      nextClap = Math.max(nextClap, now()) + 0.012 + Math.random() * 0.03;
-    }
   };
 
   const fade = (seconds = 0.4) => {
@@ -300,7 +294,7 @@ export function createSound() {
     if (!master) setup();
     startAt = now() + 1.1;
     nextStep = 0;
-    nextCrackle = nextClap = now() + 0.5;
+    nextCrackle = now() + 0.5;
     ladder = 0;
     awake = 0;
     finale = Infinity;
@@ -349,9 +343,6 @@ export function createSound() {
     },
     setSpeed(value) {
       crackle = Math.min(1, value);
-    },
-    setApplause(value) {
-      clapping = value;
     },
     // A lamp or a house: the next note up a scale, on the beat
     touch(kind) {
@@ -404,11 +395,11 @@ export function createSound() {
           hiss(when, { gain: 0.05, decay: 0.018, from: 2600, q: 4, pan: i / 12 - 0.8, out });
           bell(LADDER[i % 10] + (i > 9 ? 12 : 0), onGrid(1, when), { gain: 0.02, decay: 0.7, pan: i / 12 - 0.8, out });
         }
-      } else if (name === "stage") {
-        [0.7, 1.02, 1.3].forEach((when, i) => {
-          hiss(t + when, { gain: 0.1, decay: 0.03, from: 1500, q: 2, out });
-          thump(t + when, i === 2 ? 0.4 : 0.16, 120, 48, i === 2 ? 0.8 : 0.2, out);
-        });
+      } else if (name === "passport") {
+        // The turntable starts, then a note for each quarter of the circle, and a chord as it closes.
+        glide(58, 116, t + 0.1, 1.5, { gain: 0.026, type: "sawtooth", cutoff: 420, attack: 0.4, out });
+        [74, 78, 81, 85].forEach((note, i) => bell(note, onGrid(1, t + 0.9 + i * 0.75), { gain: 0.05, decay: 1.8, pan: [0, 0.4, 0, -0.4][i], out }));
+        [74, 81, 86, 90].forEach((note, i) => bell(note, onGrid(1, t + 3.9) + i * 0.03, { gain: 0.045, decay: 3.2, pan: (i - 1.5) * 0.3, out }));
       }
     },
     // The camera pulls back: everything swells, then resolves as the headline lands.
@@ -424,7 +415,7 @@ export function createSound() {
       chord.forEach((note, i) => bell(note + (i > 2 ? 12 : 0), finale + i * 0.045, { gain: 0.055, decay: 5, pan: (i - 4) * 0.16, out }));
       pad([50, 57, 62, 66, 76], finale, 6, { gain: 0.05, cutoff: 900, open: 2600, attack: 0.25, out });
       // Then it settles: music box, air and a quiet pulse.
-      [["arm", 0.28], ["stage", 0.3], ["city", 0.65], ["drone", 0.8], ["robot", 0.7]].forEach(([name, value]) => {
+      [["arm", 0.28], ["passport", 0.3], ["city", 0.65], ["drone", 0.8], ["robot", 0.7]].forEach(([name, value]) => {
         layers[name].gain.setTargetAtTime(value, finale + 4, 2.2);
       });
     },

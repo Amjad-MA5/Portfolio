@@ -2,7 +2,7 @@
 import { Builder, TAU, chain, clamp, ease, identity, mix, rotateX, rotateY, rotateZ, scale, seeded, smoothstep, transform, translate } from "./geometry.js";
 import { ROADS, SITES, WORLD, createTerrain, roadDistance } from "./terrain.js";
 
-export const PLACES = ["arm", "drone", "robot", "city", "stage"];
+export const PLACES = ["arm", "drone", "robot", "city", "passport"];
 
 // Paper and card
 const CARD = [150, 125, 107];
@@ -90,7 +90,7 @@ export async function createWorld({ lite, breathe }) {
   // ---------- Trees: discs of card threaded on a stick, like the ones in site models
   const blocked = (x, z, margin) => {
     if (Math.hypot(x, z) > 12.4 || roadDistance(x, z) < 0.42 + margin) return true;
-    return Object.entries(SITES).some(([key, site]) => Math.hypot(x - site.x, z - site.z) < site.flat + margin + (key === "stage" ? 2.1 : 0.1));
+    return Object.entries(SITES).some(([key, site]) => Math.hypot(x - site.x, z - site.z) < site.flat + margin + (key === "passport" ? 2.1 : 0.1));
   };
   const occupied = [];
   const free = (x, z, radius) => !blocked(x, z, radius) && occupied.every(([ox, oz, or]) => Math.hypot(x - ox, z - oz) > or + radius);
@@ -834,101 +834,121 @@ export async function createWorld({ lite, breathe }) {
     place.update = () => {};
   }
 
-  // ---------- 5. A stage in the hills with one spotlight, and a small audience
+  // ---------- 5. A machine on a turntable. A ring of light traces its life cycle, its passport
+  // unfolds on either side, and the people who use it have gathered round.
   {
-    const { x, z } = SITES.stage;
-    const place = definePlace("stage", { x, z, height: 1.6, duration: 3.6, focus: [0, 0.75], reach: 2.1 });
+    const { x, z } = SITES.passport;
+    const place = definePlace("passport", { x, z, height: 1.75, duration: 5.2, focus: [0, 0.15], reach: 2.1 });
     const y = place.y;
     const deck = y + 0.15;
     contact(x, z, 1.5, 0.5);
     stand(x, z, 0, (b) => {
       b.paint(CARD_DARK).cylinder(1.06, 0.08, 44);
       b.paint(BARK).at(translate(0, 0.08, 0), () => b.cylinder(0.94, 0.07, 44));
-      // A shell of folded panels behind the speaker
-      for (let i = 0; i < 9; i += 1) {
-        const angle = Math.PI + (i / 8) * Math.PI;
-        const tall = 1.02 + Math.sin((i / 8) * Math.PI) * 0.34;
-        b.paint(i % 2 ? CLAY : RUST).at(chain(translate(Math.cos(angle) * 0.9, 0.12, Math.sin(angle) * 0.9), rotateY(-angle - Math.PI / 2 + (i % 2 ? 0.2 : -0.2)), rotateX(0.1)), () => b.box(0.36, tall, 0.022, 0.006));
-      }
-      // Truss
-      b.paint(CARD_DEEP);
-      for (const s of [1, -1]) b.rod([s * 1.12, 0, 0.32], [s * 1.02, 1.75, 0.32], 0.022, 6);
-      b.rod([-1.02, 1.74, 0.32], [1.02, 1.74, 0.32], 0.02, 6);
-      b.rod([-1.02, 1.64, 0.32], [1.02, 1.64, 0.32], 0.012, 5);
-      for (let i = 0; i < 9; i += 1) b.rod([-0.96 + i * 0.24, 1.64, 0.32], [-0.84 + i * 0.24, 1.74, 0.32], 0.007, 4);
-      // The ghost light: the single bulb a theatre leaves burning when everyone has gone home
-      b.at(translate(-0.52, 0.15, 0.12), () => {
-        b.cylinder(0.05, 0.015, 10);
-        b.lathe([[0.008, 0], [0.007, 0.36]], 5);
-        b.light(place.hush).paint(GOLD, 1).at(translate(0, 0.39, 0), () => b.ball(0.03, 0.036, 10, 7));
-        b.light(0);
-      });
-      // Footlights
-      for (let i = 0; i < 11; i += 1) {
-        const angle = Math.PI * (0.14 + (i / 10) * 0.72);
-        b.light(place.group, 0.55 + Math.abs(i - 5) * 0.05).paint(GOLD, 0.95).at(translate(Math.cos(angle) * 0.88, 0.152, Math.sin(angle) * 0.88), () => b.ball(0.018, 0.018, 7, 5));
-        b.light(0);
-      }
+      b.light(place.hush).paint(EMBER, 0.85);
+      for (let i = 0; i < 24; i += 1) b.at(chain(rotateY((i / 24) * TAU), translate(0.8, 0.15, 0)), () => b.box(0.05, 0.008, 0.02, 0.002));
+      b.light(0);
     }, y);
-    // Lamp housing
-    const lampAt = [x + 0.12, y + 1.62, z + 0.32];
-    const aim = [x + 0.12, deck, z - 0.02];
-    const housing = part((b) => {
-      b.paint(CARD_DEEP).lathe([[0.07, -0.1], [0.085, -0.1], [0.085, -0.1], [0.06, 0.02], [0.055, 0.1], [0.055, 0.1], [0.001, 0.1]], 14);
-      b.light(place.group, 0.02).paint(MILK, 1).at(translate(0, -0.085, 0), () => b.ball(0.06, 0.02, 12, 6));
+    // The machine: a plain electric motor, lying along the x axis
+    const machine = part((b) => {
+      b.paint(CARD_DEEP).cylinder(0.6, 0.04, 36);
+      b.paint(CARD_DARK).at(translate(0, 0.04, 0), () => b.cylinder(0.54, 0.02, 36));
+      const along = (from, draw) => b.at(chain(translate(from, 0.4, 0), rotateZ(-Math.PI / 2)), draw);
+      b.paint(RUST);
+      along(-0.3, () => b.cylinder(0.225, 0.56, 22));
+      for (let i = 0; i < 9; i += 1) along(-0.27 + i * 0.058, () => b.cylinder(0.262, 0.022, 22, 0.262, 0.004));
+      b.paint(CREAM);
+      along(0.26, () => b.lathe([[0.25, 0], [0.25, 0.05], [0.25, 0.05], [0.13, 0.13], [0.08, 0.15], [0.08, 0.15], [0, 0.15]], 22));
+      along(-0.44, () => b.lathe([[0, 0], [0.2, 0], [0.24, 0.03], [0.24, 0.14]], 22));
+      b.paint(CARD_DEEP);
+      along(0.4, () => b.cylinder(0.042, 0.2, 12));
+      for (const side of [1, -1]) b.at(translate(0, 0.06, side * 0.17), () => b.box(0.46, 0.14, 0.07, 0.01));
+      b.paint(CREAM).at(translate(-0.04, 0.62, 0), () => b.box(0.24, 0.11, 0.2, 0.014));
+      b.light(place.group, 0.1).paint(WARM, 0.9).at(translate(-0.04, 0.731, 0), () => b.box(0.15, 0.004, 0.11, 0.001));
+      b.light(0);
+    }, { size: 2400 });
+    // The life cycle: a tilted ring, so that it reads as a full circle from the camera
+    const ringAt = (t) => {
+      const angle = t * TAU;
+      return [x + Math.sin(angle) * 1.02, deck + 0.72 + Math.cos(angle) * 0.62, z - Math.cos(angle) * 0.76];
+    };
+    const ringGroup = newGroup();
+    part((b) => {
+      b.light(ringGroup).paint(GOLD, 0.85).tube(Array.from({ length: 73 }, (_, i) => ringAt(i / 72)), 0.013, 5);
+      for (let i = 0; i < 4; i += 1) b.light(ringGroup, i / 4).paint(i ? MILK : EMBER, 1).at(translate(...ringAt(i / 4)), () => b.ball(i ? 0.042 : 0.06, undefined, 12, 8));
+    }, { shadow: false, line: true, size: 1200 });
+    const bead = part((b) => b.light(1).paint(MILK, 1).ball(0.034, 0.034, 10, 7), { shadow: false, line: true, size: 120 });
+    // The passport: two panels that unfold and fill in, line by line
+    const panels = [-1, 1].map((side) => {
+      const px = x + side * 1.42;
+      const pz = z + 0.12;
+      contact(px, pz, 0.3, 0.55);
+      const panel = part((b) => {
+        b.paint(CARD_DEEP).rod([0, 0, 0], [0, 0.24, 0], 0.016, 6);
+        b.at(chain(translate(0, 0.2, 0), rotateX(-0.5)), () => {
+          b.paint(CREAM).box(0.62, 0.74, 0.03, 0.01);
+          b.paint(INK).face([-0.28, 0.03, 0.0165], [0.28, 0.03, 0.0165], [0.28, 0.71, 0.0165], [-0.28, 0.71, 0.0165]);
+          const bar = (left, bottom, width, height, phase, color) => b.light(place.group, phase).paint(color, 0.85).face([left, bottom, 0.019], [left + width, bottom, 0.019], [left + width, bottom + height, 0.019], [left, bottom + height, 0.019]);
+          bar(-0.22, 0.6, 0.26, 0.05, 0.36, MILK);
+          if (side < 0) [0.42, 0.3, 0.36, 0.2].forEach((width, i) => bar(-0.22, 0.46 - i * 0.115, width, 0.06, 0.44 + i * 0.07, i === 2 ? EMBER : GOLD));
+          else {
+            const dial = (from, to) => Array.from({ length: 31 }, (_, i) => {
+              const angle = mix(from, to, i / 30) * TAU;
+              return [Math.sin(angle) * 0.16, 0.36 + Math.cos(angle) * 0.16, 0.024];
+            });
+            for (let i = 0; i < 10; i += 1) b.light(place.group, 0.46 + i * 0.03).paint(EMBER, 0.95).tube(dial(i * 0.078, (i + 1) * 0.078), 0.02, 5);
+            bar(-0.16, 0.1, 0.32, 0.045, 0.8, GOLD);
+          }
+          b.light(0);
+        });
+      }, { size: 1400 });
+      panel.at = chain(translate(px, groundAt(px, pz), pz), rotateY(-side * 0.3));
+      return panel;
     });
-    const cone = beam((b) => b.lathe([[0.075, 1], [0.6, 0]], 40), MILK);
-    const spot = pool(aim[0], deck, aim[2], 0.95, MILK, 5, place.group, 0.02);
-    const spill = pool(x, y + 0.4, z + 1.5, 2.9, WARM, 0.85, place.group, 0.1);
-    // Audience, on the terraces
-    const crowd = [];
-    for (let row = 0; row < 5; row += 1) {
-      const radius = 1.68 + row * 0.37;
-      const count = 6 + row * 2;
-      for (let i = 0; i < count; i += 1) {
-        const angle = Math.PI * (0.13 + ((i + 0.5) / count) * 0.74);
-        const px = x + Math.cos(angle) * radius;
-        const pz = z + Math.sin(angle) * radius;
-        if (Math.abs(px - x + (pz - z - 2.4) * 0.05) < 0.28 || random() < 0.12) continue;
-        crowd.push({ x: px, z: pz, y: groundAt(px, pz), size: between(0.86, 1.12), beat: random() * TAU, color: pick([CARD, CREAM, CLAY, CARD_DARK, SAGE]) });
-      }
-    }
-    crowd.forEach((person) => contact(person.x, person.z, 0.14, 0.55));
-    // Everyone sits in one of four meshes, so they can clap out of step.
-    const sections = [0, 1, 2, 3].map((n) => part((b) => {
-      crowd.forEach((person, i) => {
-        if (i % 4 !== n) return;
+    pool(x, deck + 1.1, z + 0.2, 1.9, MILK, 0.42, place.group, 0.02);
+    pool(x, y + 0.4, z + 1.5, 2.6, WARM, 0.8, place.group, 0.1);
+    const ringPool = pool(x, deck + 0.4, z, 1.7, GOLD, 0.5, ringGroup, 0.02);
+    // The team, in twos and threes on the lowest steps, clear of the way in
+    const people = [[0.2, 1.86], [0.26, 1.7], [0.33, 1.98], [0.38, 1.76], [0.62, 1.8], [0.68, 2], [0.74, 1.72], [0.8, 1.9]].map(([share, radius]) => {
+      const px = x + Math.cos(Math.PI * share) * radius;
+      const pz = z + Math.sin(Math.PI * share) * radius;
+      contact(px, pz, 0.14, 0.55);
+      return { x: px, z: pz, y: groundAt(px, pz), size: between(1, 1.2), color: pick([CARD, CREAM, CLAY, CARD_DARK, SAGE]) };
+    });
+    const groupsOfPeople = [0, 1].map((n) => part((b) => {
+      people.forEach((person, i) => {
+        if (i % 2 !== n) return;
         b.at(chain(translate(person.x, person.y, person.z), scale(person.size)), () => {
           b.paint(person.color).lathe([[0.072, 0], [0.066, 0.05], [0.036, 0.15], [0.001, 0.16]], 8);
           b.paint(CREAM).at(translate(0, 0.185, 0), () => b.ball(0.041, 0.043, 9, 6));
         });
       });
-    }, { size: 1500 }));
-    glint(lampAt[0], lampAt[1], lampAt[2], MILK, place.group);
-    for (let i = 0; i < 7; i += 1) glint(x + Math.cos(Math.PI * (0.14 + i * 0.12)) * 0.88, y + 0.2, z + Math.sin(Math.PI * (0.14 + i * 0.12)) * 0.88, GOLD, place.group, 0.6);
-    let applause = 0;
-    let swing = 0.9;
-    place.lens = lampAt;
-    place.update = (time, seconds, clock, ember) => {
-      // The lamp swings round, flickers twice and holds.
-      swing += ((place.awake ? 0 : 0.9) - swing) * ease(place.awake ? 4 : 20, seconds);
-      const pitch = Math.atan2(aim[2] - lampAt[2], lampAt[1] - aim[1]) + swing;
-      housing.matrix = chain(translate(...lampAt), rotateX(-pitch));
-      const flicker = !place.awake || time < 0.7 ? 0 : time < 0.82 ? 0.8 : time < 1.02 ? 0.06 : time < 1.12 ? 0.6 : time < 1.3 ? 0.12 : 1;
-      place.power = flicker;
-      cone.strength = flicker * (0.62 + Math.sin(clock * 2.3) * 0.02);
-      const drop = lampAt[1] - 0.09 - deck;
-      cone.matrix = chain(translate(aim[0], deck + 0.004, aim[2]), new Float32Array([1, 0, 0, 0, (lampAt[0] - aim[0]), drop, lampAt[2] - aim[2], 0, 0, 0, 1, 0, 0, 0, 0, 1]));
-      spot.extra = flicker;
-      spill.extra = flicker;
-      // Step into the light and the audience gets up.
-      const onStage = place.awake && time > 2 && Math.hypot(ember[0] - aim[0], ember[2] - aim[2]) < 0.72;
-      const opening = place.awake ? smoothstep(1.3, 1.8, time) * (1 - smoothstep(3.6, 4.8, time)) : 0;
-      applause += (Math.max(onStage ? 1 : 0, opening) - applause) * ease(5, seconds);
-      place.applause = applause;
-      place.isOnStage = onStage;
-      sections.forEach((section, n) => {
-        section.matrix = translate(0, Math.abs(Math.sin(clock * (6.2 + n * 0.37) + n * 1.7)) * 0.075 * applause, 0);
+    }, { size: 900 }));
+    for (let i = 0; i < 8; i += 1) glint(...ringAt(i / 8), GOLD, ringGroup, 0.9);
+    const DRAW_FROM = 0.9;
+    const DRAW_FOR = 3;
+    let speed = 0;
+    let turn = 0.5;
+    place.update = (time, seconds, clock) => {
+      const drawn = place.awake ? clamp((time - DRAW_FROM) / DRAW_FOR) : 0;
+      wake[ringGroup] = drawn;
+      ringPool.extra = 0.3 + drawn * 0.7;
+      speed += ((place.awake ? 0.5 : 0) - speed) * ease(1.2, seconds);
+      turn += speed * seconds;
+      machine.matrix = chain(translate(x, deck, z), rotateY(turn));
+      panels.forEach((panel, i) => {
+        const open = place.awake ? backOut(clamp((time - 1.2 - i * 0.4) / 0.8)) : 0;
+        panel.matrix = chain(panel.at, scale(1, mix(0.05, 1, open), 1));
+      });
+      // Once the circle is closed, one light keeps going round it.
+      place.tip = ringAt(drawn < 1 ? drawn : ((time - DRAW_FROM - DRAW_FOR) * 0.11) % 1);
+      place.isDrawing = drawn > 0 && drawn < 1;
+      bead.visible = drawn > 0;
+      bead.matrix = translate(...place.tip);
+      // Heads up as it comes to life
+      const stir = place.awake ? smoothstep(0.7, 1.2, time) * (1 - smoothstep(2.4, 3.6, time)) : 0;
+      groupsOfPeople.forEach((group, n) => {
+        group.matrix = translate(0, Math.abs(Math.sin(clock * (5.2 + n * 0.6) + n * 1.7)) * 0.06 * stir, 0);
       });
     };
   }
