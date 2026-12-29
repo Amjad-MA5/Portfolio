@@ -444,12 +444,13 @@ const normalizeText = (value) => value.replace(/\s+/g, " ").trim();
 function applyLanguage(language) {
   currentLanguage = language;
   document.documentElement.lang = language;
-  // First Light opens in the language chosen here, and the other way round.
+  // First Light and the Francosphere open in the language chosen here, and the other way round.
   try {
     window.sessionStorage.setItem("language", language);
   } catch { /* private browsing: the choice simply is not kept */ }
-  const firstLight = document.querySelector(".nav-first-light");
-  if (firstLight) firstLight.href = language === "de" ? "/first-light?lang=de" : "/first-light";
+  document.querySelectorAll(".nav-first-light, .nav-francosphere").forEach((link) => {
+    link.search = language === "de" ? "?lang=de" : "";
+  });
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
@@ -461,7 +462,9 @@ function applyLanguage(language) {
     const leading = original.match(/^\s*/)?.[0] ?? "";
     const trailing = original.match(/\s*$/)?.[0] ?? "";
     const skillHeading = node.parentElement?.closest(".skills-block") && normalized === "Languages";
-    const translated = skillHeading ? "Programmiersprachen" : germanTranslations[normalized] ?? normalized;
+    // The heading says "Berufserfahrung"; the navigation has no room for it.
+    const navExperience = node.parentElement?.closest(".nav-links") && normalized === "Experience";
+    const translated = skillHeading ? "Programmiersprachen" : navExperience ? "Erfahrung" : germanTranslations[normalized] ?? normalized;
     node.nodeValue = leading + (language === "de" ? translated : normalized) + trailing;
   }
 
@@ -818,7 +821,7 @@ if (prefersMotion && "IntersectionObserver" in window) {
   document.querySelectorAll("main h2, .about-photo").forEach((element) => titleObserver.observe(element));
 }
 
-// Keep the language that was chosen earlier in this tab, here or in First Light.
+// Keep the language that was chosen earlier in this tab, here, in First Light or in the Francosphere.
 const restoreLanguage = () => {
   try {
     const language = window.sessionStorage.getItem("language");

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Francosphere — a world by Muhammed Amjad</title>
+    <meta name="description" content="A fictional world by Muhammed Amjad: ten nations, one god and a republic born from doubt. Explore the globe, read its hymn, watch its documentary and meet the game set in it." />
+    <meta name="author" content="Muhammed Amjad Abdushakkoor" />
+    <meta name="theme-color" content="#030408" />
+    <link rel="canonical" href="https://muhammed-amjad.vercel.app/francosphere" />
+    <!-- Link previews. og:image must be an absolute URL. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://muhammed-amjad.vercel.app/francosphere" />
+    <meta property="og:title" content="The Francosphere" />
+    <meta property="og:description" content="A fictional world by Muhammed Amjad: ten nations, one god and a republic born from doubt." />
+    <meta property="og:image" content="https://muhammed-amjad.vercel.app/francosphere/preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Francosphere at night: a globe with one continent of ten nations, lit by its cities" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/HD_logo_gold_V2.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/francosphere/francosphere.css" />
+    <link rel="modulepreload" href="/francosphere/planet.js" />
+    <link rel="modulepreload" href="/francosphere/shaders.js" />
+    <link rel="modulepreload" href="/francosphere/terrain.js" />
+    <link rel="modulepreload" href="/francosphere/gl.js" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script type="module" src="/francosphere/main.js"></script>
+  </head>
+  <body data-scene="loading">
+    <canvas class="globe" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <a class="skip-link" href="#nations">Skip to the ten nations</a>
+
+    <header class="bar">
+      <a class="bar-item" id="back" href="/">Back to site</a>
+      <nav class="chapters" id="chapters" aria-label="Chapters">
+        <a href="#nations">Nations</a>
+        <a href="#hymn">Hymn</a>
+        <a href="#story">Do or die</a>
+        <a href="#game">The game</a>
+      </nav>
+      <div class="bar-end">
+        <button class="bar-item sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sound</span></button>
+        <button class="bar-item" id="language" type="button" lang="de" aria-label="Zu Deutsch wechseln">DE</button>
+        <button class="bar-item menu" type="button" aria-expanded="false" aria-controls="chapters">Chapters</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="genesis" data-key="world" aria-labelledby="title">
+        <p class="verse" lang="en" aria-hidden="true"><span>From Franco’s word, the earth was born,</span><span>Through his decree, the sky adorns.</span><span>The sun and stars obey his call,</span><span>The Franco name unites us all.</span></p>
+        <div class="title">
+          <h1 id="title"><span>The</span> Francosphere</h1>
+          <p>A fictional world by Muhammed&nbsp;Amjad. Ten&nbsp;nations, one&nbsp;god, and a republic born from&nbsp;doubt.</p>
+          <div class="title-actions">
+            <button class="button sound-start" type="button" hidden>Hear the choir</button>
+            <a class="button button-plain" href="#nations">Explore the world</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="nations" id="nations" data-key="nations" aria-labelledby="nations-title">
+        <div class="column">
+          <h2 id="nations-title">Ten nations</h2>
+          <p class="lead">For centuries, every ruler here has wanted the same thing: all of it. Choose a nation, here or on the globe.</p>
+          <ul class="nation-list" aria-label="Nations"></ul>
+          <div class="dossiers" aria-live="polite">
+            <article data-nation="lilaurthalo">
+              <h3><small>Thearchy of</small> Lilaurthalo</h3>
+              <p>A country ruled by God, and the holy land of the world. No army has ever been allowed to cross it, so whoever holds it keeps it.</p>
+              <p class="perk"><b>In the game</b> Cannot be attacked.</p>
+            </article>
+            <article data-nation="gobsil">
+              <h3>Gobsilian Empire</h3>
+              <p>The largest empire on the map was built so that no one could take it. Its walls have kept one dynasty on the throne for centuries.</p>
+              <p class="perk"><b>In the game</b> Defends itself with 500 extra strength.</p>
+            </article>
+            <article data-nation="nulia">
+              <h3>Nulian Empire</h3>
+              <p>Decades of careful policy earned it the title of the Business Capital. Its markets have never closed, not even for a siege.</p>
+              <p class="perk"><b>In the game</b> Taxes and businesses pay double.</p>
+            </article>
+            <article data-nation="bilbiza">
+              <h3><small>Republic of</small> Bilbiza</h3>
+              <p>Marcus Bilbiza took this strip of coast as a shelter for his mistreated people. In his memory they fight every battle as if it were the last.</p>
+              <p class="perk"><b>In the game</b> When it is the weaker side, one lucky roll wins the war. <a href="#story">Read its story</a></p>
+            </article>
+            <article data-nation="kuldrikal">
+              <h3>Kuldrikalitian Thearchy</h3>
+              <p>It broke away from Lilaurthalo, then created the Forbidden Weapon. Its rulers turned to mysticism and black magic, and armies tremble at the border.</p>
+              <p class="perk"><b>In the game</b> Anyone who attacks it is 20% weaker.</p>
+            </article>
+            <article data-nation="barakir">
+              <h3><small>Grand Duchy of</small> Barakir</h3>
+              <p>Once called the warrior’s nation. Then the Forbidden Weapon was used here, and the land never recovered. The world still sends charity to whoever rules it.</p>
+              <p class="perk"><b>In the game</b> Every other ruler pays it tribute, each year.</p>
+            </article>
+            <article data-nation="lyelesya">
+              <h3>Lyelesyan Empire</h3>
+              <p>An empire built on technology and total surveillance. It sees everything inside its borders, and nobody outside knows a thing.</p>
+              <p class="perk"><b>In the game</b> Spies cannot read its ruler’s hand.</p>
+            </article>
+            <article data-nation="cregbia">
+              <h3><small>Principality of</small> Cregbia</h3>
+              <p>Folklore calls it the land of hope. Somewhere in its depths lies a treasure that everyone has looked for and no one has found.</p>
+              <p class="perk"><b>In the game</b> Its ruler can hunt for treasure. <span class="hunt">You can try too: it is glowing on the map.</span></p>
+            </article>
+            <article data-nation="zirilom">
+              <h3><small>Kingdom of</small> Zirilom</h3>
+              <p>Zirilom rose against Lilaurthalo and fought so fiercely that only a grand alliance could stop it. Do not let the size of its army fool you.</p>
+              <p class="perk"><b>In the game</b> 20% stronger in every war.</p>
+            </article>
+            <article data-nation="gewalt">
+              <h3><small>Principality of</small> Gewalt</h3>
+              <p>There is money in building a country, and money in its ruin. Gewalt is rebuilding its lost glory, and its armourers sell cheap.</p>
+              <p class="perk"><b>In the game</b> War cards cost half as much.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="hymn" id="hymn" aria-labelledby="hymn-title">
+        <header class="column" data-key="hymn">
+          <h2 id="hymn-title">Hymn of the Francosphere</h2>
+          <p class="lead">For over a millennium, people all over the Francosphere worshipped one god: Franco the First. This is their hymn.</p>
+        </header>
+        <div class="stanzas" lang="en">
+          <p class="column" data-key="hymn1"><span>In the Francosphere, where power thrives,</span><span>Through Franco’s will, the world survives.</span><span>The all-knowing, the all-powerful guide,</span><span>Our sovereign God, our eternal pride.</span></p>
+          <p class="column" data-key="hymn2"><span>From Franco’s word, the earth was born,</span><span>Through his decree, the sky adorns.</span><span>The sun and stars obey his call,</span><span>The Franco name unites us all.</span></p>
+          <p class="column" data-key="hymn3"><span>At its heart lies Lilaurthalo’s grace,</span><span>The holy land, the sacred space.</span><span>The Thearchy, pure, untouched by flame,</span><span>Forever shielded by Franco’s name.</span></p>
+          <p class="column" data-key="hymn4"><span>No war shall taint its hallowed ground,</span><span>No blood be spilled, no foe be found.</span><span>The cradle of peace, the divine crest,</span><span>Lilaurthalo stands, eternally blessed.</span></p>
+          <p class="column" data-key="hymn5"><span>Through Franco’s heirs, the truth remains,</span><span>Their wisdom flows in holy veins.</span><span>Each ruler guards the sacred sphere,</span><span>The Francosphere, both loved and feared.</span></p>
+          <p class="column" data-key="hymn6"><span>Power is truth, and truth divine,</span><span>Through Franco’s reign, the stars align.</span><span>No god but Franco, no path but this,</span><span>In his light, we find our bliss.</span></p>
+          <p class="column" data-key="hymn7"><span>So sing to the line, eternal, supreme,</span><span>To Franco’s heirs, the holy dream.</span><span>Through endless ages, our anthem soars,</span><span>The Francosphere, forevermore.</span></p>
+        </div>
+      </section>
+
+      <section class="story" id="story" aria-labelledby="story-title">
+        <header class="column" data-key="story">
+          <h2 id="story-title">Do or die</h2>
+          <p class="lead">Nobody had ever questioned Franco, out of respect or out of fear. Then a group of people in the east voiced their doubts.</p>
+        </header>
+        <div class="column step" data-key="hunt">
+          <p>They were beheaded in his name. Hundreds marched in their support, and were burned alive.</p>
+          <p>Then everyone close to them was hunted down in silence. Fathers who went out to buy milk came back without milk, and without a soul.</p>
+        </div>
+        <blockquote class="column step" data-key="voice">
+          <p>We are here to fight for our freedom. The freedom that has been denied because we think different. Freedom to speak out our ideas and views. Freedom to walk around. And most importantly, freedom to breathe.</p>
+          <footer>Marcus Bilbiza</footer>
+        </blockquote>
+        <div class="column step" data-key="plain">
+          <p>Both sides met on a deserted plain in the north of the Nulian Empire.</p>
+          <dl class="armies">
+            <div class="rebels"><dt>Bilbiza’s people</dt><dd>300</dd></div>
+            <div class="francoists"><dt>The army of Franco the Eighteenth</dt><dd>2,000</dd></div>
+          </dl>
+          <p class="note">Every light is one person.</p>
+        </div>
+        <div class="column step" data-key="charge">
+          <p>“Sprint to the other side and mix up.” In the crush, the soldiers would have to fight with swords instead of guns.</p>
+          <p>Several were shot before they got there. The others kept running.</p>
+        </div>
+        <div class="column step" data-key="fall">
+          <p>Archers were hiding on the mountain to their left. Surrounded, Bilbiza was cut down from behind.</p>
+          <p>The few still standing fought their way to him and carried him off the field.</p>
+        </div>
+        <div class="column step" data-key="crowd">
+          <p>At home a crowd was waiting for them. They stepped back, expecting to be executed.</p>
+          <p>The crowd had come to join them.</p>
+        </div>
+        <div class="column step" data-key="republic">
+          <p class="year">1520</p>
+          <p>They lost the next battle too, and still more people came. In the end Franco the Eighteenth had to give in. The Republic of Bilbiza was formed, the first in the Francosphere, and Marcus Bilbiza was elected its president.</p>
+          <p>His people could now live free. But for how long?</p>
+        </div>
+        <figure class="film">
+          <div class="film-frame">
+            <button type="button" aria-label="Play the documentary Do Or Die, 13 minutes. It loads from YouTube.">
+              <img src="/francosphere/art/do-or-die.webp" width="1280" height="603" alt="" loading="lazy" />
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.500z" /></svg><span>Play the documentary</span></span>
+            </button>
+          </div>
+          <figcaption>
+            <p>Do Or Die, the documentary of the Republic of Bilbiza. 13 minutes, 2022. It loads from YouTube when you press play, or you can <a href="https://www.youtube.com/watch?v=b5wGk5007fs" target="_blank" rel="noopener">watch it there</a>.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="game" id="game" aria-labelledby="game-title">
+        <div class="column game-intro" data-key="game">
+          <h2 id="game-title"><span>The Ruthless</span> Conquest</h2>
+          <p class="lead">The game set in this world. Three to five rulers start with two nations each, and whoever holds more than half of the map wins. You need allies for that, and any of them may be holding a Backstab.</p>
+          <p class="soon">Coming soon</p>
+        </div>
+        <div class="column rulers" data-key="rulers">
+          <h3>Seven rulers want your nations</h3>
+          <p class="lead">Give the world to one of them and see what happens.</p>
+          <ul class="ruler-list" aria-label="Rulers"></ul>
+          <div class="ruler-card" aria-live="polite" hidden>
+            <blockquote></blockquote>
+            <p></p>
+          </div>
+        </div>
+        <div class="column weapon" data-key="weapon">
+          <h3>The Forbidden Weapon</h3>
+          <p>Created by the Kuldrikalitian Thearchy. Barakir never recovered from it. Roll 9 or more with two dice and it wins the war for you. Roll less, and you are out of the game.</p>
+          <div class="roll">
+            <button class="button button-danger" type="button">Roll the dice</button>
+            <span class="dice" aria-hidden="true"><i></i><i></i></span>
+          </div>
+          <p class="verdict" role="status"></p>
+        </div>
+        <figure class="then">
+          <img src="/francosphere/art/then-and-now.webp" width="1920" height="1080" alt="Left, the board game: a parchment map with pawns, dice and war cards on a wooden table. Right, the browser game: the same map as a glowing globe at war." loading="lazy" />
+          <figcaption>It began as a map on parchment and a box of cards. The browser game turns the same map into the globe behind this page.</figcaption>
+        </figure>
+      </section>
+
+      <section class="ending" data-key="ending" aria-labelledby="ending-title">
+        <h2 id="ending-title">This is the world so far</h2>
+        <p>Ten nations, one hymn, one documentary, one game. There is more to tell.</p>
+        <div class="title-actions">
+          <a class="button" href="/#contact">Let’s talk</a>
+          <a class="button button-plain" href="/">Back to the portfolio</a>
+        </div>
+        <p class="credits">World, story and game by Muhammed Amjad, MA5&nbsp;Productions. In the documentary, ericbyranmoore is the voice of Marcus Bilbiza, and khooro edited the video. The choir has no instruments, only generated voices. The globe is hand-written WebGL, without libraries.</p>
+      </section>
+    </main>
+    <noscript><style>.globe, .menu, #language, .hunt, .note, .rulers, .roll { display: none !important; } body { background: #030408 url("/francosphere/art/still.webp") center / cover fixed no-repeat; }</style></noscript>
+  </body>
+</html>

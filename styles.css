@@ -28,6 +28,9 @@
   --ember-text: #f5c39c;
   --ember-text-hover: #ffd9b8;
   --ember-glow: rgb(255 150 80 / 45%);
+  --sky-text: #a9ccf8;
+  --sky-text-hover: #d3e6ff;
+  --sky-glow: rgb(80 150 255 / 45%);
   --shadow: rgb(0 0 0 / 60%);
   --backdrop: rgb(0 0 0 / 65%);
 }
@@ -60,6 +63,9 @@
   --ember-text: #a4511a;
   --ember-text-hover: #7f3a0e;
   --ember-glow: transparent;
+  --sky-text: #1c5a9c;
+  --sky-text-hover: #103d6f;
+  --sky-glow: transparent;
   --shadow: rgb(26 54 92 / 22%);
   --backdrop: rgb(16 32 58 / 45%);
 }
@@ -141,7 +147,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 /* It shows where a press leads: the sun in the dark, the moon in the light. */
 :root:not([data-theme="light"]) .theme-moon, :root[data-theme="light"] .theme-sun { display: none; }
-.nav-links a { transition: color var(--fast) ease, background-color var(--fast) ease, transform var(--fast) var(--ease); }
+.nav-links a { white-space: nowrap; transition: color var(--fast) ease, background-color var(--fast) ease, transform var(--fast) var(--ease); }
 .nav-links a:hover { color: var(--accent); }
 .nav-links a:not(.nav-contact, .nav-cv) { position: relative; }
 .nav-links a:not(.nav-contact, .nav-cv)::after { position: absolute; right: 0; bottom: -6px; left: 0; height: 1.5px; border-radius: 2px; background: var(--accent); content: ""; transform: scaleX(0); transform-origin: right; transition: transform var(--base) var(--ease); }
@@ -155,6 +161,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .nav-first-light:hover::before { scale: 1.35; }
 .nav-links .nav-first-light:hover { color: var(--ember-text-hover); }
 @keyframes ember { 50% { opacity: .68; } }
+/* The way into the Francosphere: its globe at night, turning. The city lights slide past behind the lit rim. */
+.nav-links .nav-francosphere { display: inline-flex; align-items: center; gap: 9px; color: var(--sky-text); text-shadow: 0 0 16px var(--sky-glow); }
+.nav-francosphere::before {
+  width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 3px 5px, #ffd58a .7px, transparent 1.3px), radial-gradient(circle at 8px 8px, #ffc466 .8px, transparent 1.4px), radial-gradient(circle at 11px 4px, #ffd58a .6px, transparent 1.2px), #0d1a30;
+  background-size: 13px 13px; box-shadow: inset -1.5px 1.5px 2px #8fc4ff, 0 0 9px 1px rgb(80 150 255 / 70%), 0 0 20px 3px rgb(60 120 255 / 28%); content: ""; animation: turn 6s linear infinite; transition: scale var(--base) var(--ease);
+}
+.nav-francosphere:hover::before { scale: 1.3; }
+.nav-links .nav-francosphere:hover { color: var(--sky-text-hover); }
+@keyframes turn { to { background-position: 13px 0; } }
 .menu-toggle, .swipe-count { display: none; }
 
 /* ---------- Hero ---------- */
@@ -750,6 +765,14 @@ body::after {
 }
 @media (max-width: 1160px) {
   .nav-links { gap: 18px; }
+}
+/* The German words are longer */
+@media (min-width: 1121px) {
+  .nav-links:lang(de) { gap: 20px; }
+}
+@media (min-width: 1121px) and (max-width: 1240px) {
+  .nav-links:lang(de) { gap: 11px; font-size: 13px; }
+  .nav-links:lang(de) .nav-contact { padding-inline: 16px; }
 }
 @media (max-width: 1120px) {
   .nav { min-height: 66px; }
