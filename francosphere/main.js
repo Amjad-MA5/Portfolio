@@ -12,7 +12,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const { body } = document;
 const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const score = createScore();
+const score = createScore({ onChange: () => renderSound() });
 
 // ---------- Language: from the link, else whatever was chosen on the main site
 const stored = () => {
@@ -466,8 +466,7 @@ $(".film button").addEventListener("click", () => {
   film.allowFullscreen = true;
   $(".film-frame").replaceChildren(film);
   film.focus();
-  score.toggle(false);
-  renderSound();
+  score.turn(false);
 });
 
 // ---------- The rulers
@@ -577,19 +576,37 @@ roll.addEventListener("click", async () => {
 });
 
 // ---------- The bar
-const soundButton = $(".sound");
+// The score is on unless the visitor turned it off, on this visit or an earlier one, or asked the browser to save data.
+const SILENCE = "francosphere-sound";
+const wantsSound = () => {
+  try {
+    if (window.localStorage.getItem(SILENCE) === "off") return false;
+  } catch { /* private browsing: nothing is remembered */ }
+  return !navigator.connection?.saveData;
+};
+const soundButtons = [$(".sound"), $(".sound-start")];
 function renderSound() {
-  soundButton.setAttribute("aria-pressed", String(score.isOn));
-  put($(".sound-start"), score.isOn ? "Stop the choir" : "Hear the choir");
+  const { isHeard } = score;
+  soundButtons[0].setAttribute("aria-pressed", String(isHeard));
+  put(soundButtons[1], isHeard ? "Stop the choir" : "Hear the choir");
+  soundButtons[1].classList.toggle("button-plain", isHeard);
+  $(".explore").classList.toggle("button-plain", !isHeard);
 }
-[soundButton, $(".sound-start")].forEach((button) => {
+soundButtons.forEach((button) => {
   button.hidden = false;
   button.addEventListener("click", () => {
-    score.toggle();
-    if (chapter && $(`[data-key="${chapter}"]`).closest("#game")) score.prepare();
-    renderSound();
+    const next = !score.isHeard;
+    score.turn(next);
+    try {
+      if (next) window.localStorage.removeItem(SILENCE);
+      else window.localStorage.setItem(SILENCE, "off");
+    } catch { /* private browsing */ }
   });
 });
+// A press on the sound buttons or on the film decides about the sound itself.
+["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((type) => window.addEventListener(type, (event) => {
+  if (!event.target.closest?.(".sound, .sound-start, .film")) score.wake();
+}, { passive: true }));
 const setLanguage = (next) => {
   language = next;
   try {
@@ -634,6 +651,8 @@ $("#back").addEventListener("click", (event) => {
   } catch { /* opened directly: the link simply leads home */ }
 });
 
+score.rest(document.hidden);
+if (wantsSound()) score.turn(true);
 document.addEventListener("visibilitychange", () => score.rest(document.hidden));
 window.addEventListener("pagehide", () => score.rest(true));
 window.addEventListener("pageshow", (event) => {

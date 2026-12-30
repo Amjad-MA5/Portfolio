@@ -1,5 +1,6 @@
 // The score of the game: one piece for men's voices in five layers of the same length, always in step.
-// The page only decides which layers are heard. Nothing is downloaded before the visitor asks for sound.
+// The page only decides which layers are heard. It plays unless the visitor turns it off. Browsers may hold it back until
+// the first press on the page, and nothing is downloaded before it is allowed to play.
 const LOOP = 76.8;
 const LEAD = 0.15;
 const LAYERS = ["bed", "theme", "pulse", "war", "climax"];
@@ -17,11 +18,14 @@ const MIXES = {
 const SOUNDS = { dice: [1.9284, 1.5629], eye: [24.0148, 5.6], blast: [29.6748, 8.0683], lose: [80.2862, 8.4415], march: [47.5179, 3.8], fall: [10.5303, 4.8448] };
 const DIR = new URL("./audio/", import.meta.url).href;
 
-export function createScore() {
+/** `onChange` runs whenever the score starts or stops being heard. */
+export function createScore({ onChange }) {
   let context = null;
   let out;
   let music;
   let sounds = null;
+  let isNear = false; // the part of the page that uses the single sounds
+  let isFetching = false;
   let began = 0;
   let mix = "hymn";
   let isOn = false;
@@ -56,17 +60,30 @@ export function createScore() {
       delete playing[name]; // it is tried again when this layer is next needed
     }
   };
+  const isHeard = () => isOn && context?.state === "running";
   const apply = (seconds) => {
-    if (!context) return;
+    if (!isHeard()) return;
     Object.keys(MIXES[mix]).forEach(layer);
     levels(seconds);
   };
   const volume = () => out?.gain.setTargetAtTime(isOn && !isResting ? 0.75 : 0, context.currentTime, 0.18);
 
+  const fetchSounds = async () => {
+    if (!isNear || !isHeard() || sounds || isFetching) return;
+    isFetching = true;
+    sounds = await load("sfx").catch(() => null);
+    isFetching = false;
+  };
+  const start = () => {
+    apply(2);
+    fetchSounds();
+    volume();
+  };
+
   return {
-    get isOn() { return isOn; },
-    /** Has to be called from a press the first time: browsers insist on it. */
-    toggle(next = !isOn) {
+    /** Switched on, and the browser lets it play. */
+    get isHeard() { return isHeard(); },
+    turn(next) {
       isOn = next;
       if (isOn && !context) {
         context = new AudioContext();
@@ -80,15 +97,23 @@ export function createScore() {
         music = context.createGain();
         music.connect(out);
         began = context.currentTime + 0.05;
+        context.addEventListener("statechange", () => {
+          if (isHeard()) start();
+          onChange();
+        });
       }
       if (isOn) {
-        context.resume();
-        apply(2);
-      }
-      volume();
+        context.resume().catch(() => {});
+        start();
+      } else if (context) volume();
+      onChange();
+    },
+    /** Called on every press: the first one lets a score play that the browser held back. */
+    wake() {
+      if (isOn && context && context.state !== "running") context.resume().catch(() => {});
     },
     play(name, level = 1) {
-      if (!isOn || !sounds) return;
+      if (!isHeard() || !sounds) return;
       const source = context.createBufferSource();
       const gain = context.createGain();
       gain.gain.value = level;
@@ -106,9 +131,9 @@ export function createScore() {
       apply(2.5);
     },
     /** Fetches the single sounds, when the visitor gets near the part that uses them. */
-    async prepare() {
-      if (!isOn || sounds) return;
-      sounds = await load("sfx").catch(() => null);
+    prepare() {
+      isNear = true;
+      fetchSounds();
     },
     rest(value) {
       isResting = value;
