@@ -21,10 +21,10 @@ const germanTranslations = {
   "Resume": "Lebenslauf",
   "Let’s talk": "Lass uns sprechen",
   "Available full-time from April 2027 for AI & software engineering roles": "Ab April 2027 in Vollzeit verfügbar, für Stellen in KI und Softwareentwicklung",
-  "I build": "Ich baue",
+  "I built": "Ich baue",
   "AI for": "KI für",
   "power grids.": "Stromnetze.",
-  "power grids, ABB engineers, CNC machines, drone surveys and fine print.": "Stromnetze, ABB-Fachleute, CNC-Maschinen, Drohnenbilder und Kleingedrucktes.",
+  "power grids, engineers, CNC machines, drone surveys and fine print.": "Stromnetze, Ingenieurteams, CNC-Maschinen, Drohnenbilder und Kleingedrucktes.",
   "I’m Muhammed Amjad, an AI & software engineer. For my Master’s thesis at": "Ich bin Muhammed Amjad, KI- und Softwareentwickler. Für meine Masterarbeit bei",
   "I built a team of LLM agents that answers engineers’ questions from a knowledge graph and other data sources. Now I’m back there, adding to the product passport app I built earlier and running it on Microsoft Azure.": "habe ich ein Team aus LLM-Agenten gebaut, das Fachfragen anhand eines Wissensgraphen und weiterer Datenquellen beantwortet. Jetzt bin ich wieder dort, erweitere die Produktpass-App, die ich vorher gebaut habe, und betreibe sie auf Microsoft Azure.",
   "See my work": "Meine Projekte",
@@ -741,8 +741,8 @@ if (prefersMotion && "IntersectionObserver" in window) {
   // Cycle the serif word in the headline. The graph turns to the project behind each word.
   const rotator = document.querySelector(".word-rotator");
   const words = {
-    en: ["power grids.", "ABB engineers.", "CNC machines.", "drone surveys.", "fine print."],
-    de: ["Stromnetze.", "ABB-Fachleute.", "CNC-Maschinen.", "Drohnenbilder.", "Kleingedrucktes."],
+    en: ["power grids.", "engineers.", "CNC machines.", "drone surveys.", "fine print."],
+    de: ["Stromnetze.", "Ingenieurteams.", "CNC-Maschinen.", "Drohnenbilder.", "Kleingedrucktes."],
   };
   const wordProjects = ["case-crisis", "case-agentic", "case-hmi", "case-raven", "case-flagger"];
   let wordIndex = 0;

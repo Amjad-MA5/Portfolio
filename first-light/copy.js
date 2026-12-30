@@ -1,7 +1,7 @@
 // Every word on the page, in both languages. Facts and names match the main site.
 export const COPY = {
   en: {
-    documentTitle: "First Light — Muhammed Amjad",
+    documentTitle: "First Light | Muhammed Amjad",
     description: "A short interactive film through the work of Muhammed Amjad, AI and software engineer: agentic AI and a product passport for ABB, Raven, Crisis Graph and Norra.",
     title: "First Light",
     byline: "The work of Muhammed Amjad, AI & software engineer",
@@ -17,14 +17,14 @@ export const COPY = {
     placesLabel: "Projects to wake",
     starsLabel: "The projects you woke",
     awake: "is awake",
-    headline: ["Making", "intelligence", "useful."],
+    headline: ["I built", "AI for", "power grids."],
     pitch: "ABB’s automation team uses what I built. My thesis there earned a 1.0, the top grade in Germany, and in 2026 I took 1st place at two hackathons.",
     available: "Available full-time from April 2027.",
     talk: "Let’s talk",
     resume: "Resume",
     replay: "Replay",
     places: {
-      arm: { wake: "Wake the robot arm", name: "Agentic AI at ABB", line: "One question in. Many data sources. One answer you can trace.", more: "Graded 1.0, the top grade" },
+      arm: { wake: "Wake the robot arm", name: "Agentic AI at ABB", line: "Engineers ask a question and can trace the answer back to its source.", more: "Graded 1.0, the top grade" },
       passport: { wake: "Wake the machine", name: "Product passport", line: "Designed, built and deployed by me. Used by ABB’s automation team.", more: "In use at ABB, on Azure" },
       drone: { wake: "Wake the drone", name: "Raven", line: "Hackathon winner: turns drone surveys into invoices you can verify.", more: "1st place, computer vision" },
       city: { wake: "Wake the city", name: "Crisis Graph", line: "When the power grid is in trouble, everyone sees the same picture.", more: "Knowledge graph and LLMs" },
@@ -32,7 +32,7 @@ export const COPY = {
     },
   },
   de: {
-    documentTitle: "First Light — Muhammed Amjad",
+    documentTitle: "First Light | Muhammed Amjad",
     description: "Ein kurzer interaktiver Film durch die Arbeit von Muhammed Amjad, KI- und Softwareentwickler: agentische KI und ein Produktpass für ABB, Raven, Crisis Graph und Norra.",
     title: "First Light",
     byline: "Projekte von Muhammed Amjad, KI- und Softwareentwickler",
@@ -48,14 +48,14 @@ export const COPY = {
     placesLabel: "Projekte zum Wecken",
     starsLabel: "Projekte, die du geweckt hast",
     awake: "ist wach",
-    headline: ["KI, die", "Menschen", "begeistert."],
+    headline: ["Ich baue", "KI für", "Stromnetze."],
     pitch: "Das Automatisierungsteam von ABB nutzt, was ich gebaut habe. Dazu: Bestnote 1,0 für die Masterarbeit dort und zwei Hackathon-Siege 2026.",
     available: "Ab April 2027 in Vollzeit verfügbar.",
     talk: "Lass uns sprechen",
     resume: "Lebenslauf",
     replay: "Nochmal",
     places: {
-      arm: { wake: "Den Roboterarm wecken", name: "Agentische KI bei ABB", line: "Eine Frage, viele Datenquellen, eine nachvollziehbare Antwort.", more: "Mit Bestnote 1,0 bewertet" },
+      arm: { wake: "Den Roboterarm wecken", name: "Agentische KI bei ABB", line: "Fachleute stellen eine Frage und können die Antwort bis zur Quelle zurückverfolgen.", more: "Mit Bestnote 1,0 bewertet" },
       passport: { wake: "Die Maschine wecken", name: "Produktpass", line: "Von mir entworfen, gebaut und bereitgestellt. Genutzt vom Automatisierungsteam bei ABB.", more: "Bei ABB im Einsatz, auf Azure" },
       drone: { wake: "Die Drohne wecken", name: "Raven", line: "Hackathon-Sieger: macht aus Drohnenflügen prüfbare Rechnungen.", more: "1. Platz, Computer Vision" },
       city: { wake: "Die Stadt wecken", name: "Crisis Graph", line: "Wenn das Stromnetz in Not ist, sehen alle dasselbe Lagebild.", more: "Wissensgraph und LLMs" },
