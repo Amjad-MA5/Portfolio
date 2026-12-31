@@ -530,6 +530,35 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .flagger-device i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--ok); animation: source-pulse 2.4s ease-in-out infinite; }
 .flagger-device b { display: block; margin-bottom: 1px; color: var(--art-label, #d9bfb0); font: 500 8px var(--mono); letter-spacing: 1px; }
 
+/* Project art: Tether */
+.project-art-tether { background: var(--art, #211a17); }
+.project-art-tether::before { top: -120px; left: -90px; width: 360px; height: 360px; border: 1px solid var(--art-ring, rgb(232 176 148 / 18%)); }
+.project-art-tether::after { right: -90px; bottom: -170px; width: 400px; height: 400px; background: var(--art-blob, #382820); }
+.tether-scene { position: relative; z-index: 1; display: flex; width: min(84%, 480px); align-items: center; transition: transform var(--base) var(--ease); }
+.tether-scene p { margin: 0; }
+.tether-pc { flex: 1; padding: 11px 13px 14px; border: 1px solid var(--art-line, #3a302a); border-radius: 10px; background: var(--art-panel, #29221e); box-shadow: 0 20px 35px rgb(0 0 0 / 36%); }
+.tether-prompt { width: fit-content; margin: 4px 0 12px auto !important; padding: 7px 11px; border-radius: 9px; background: var(--art-chip, #3d2a22); color: var(--ink); font-size: 11px; line-height: 1.4; }
+.tether-step { display: flex; align-items: center; gap: 8px; padding: 5px 0; color: var(--art-dim, #a39488); font: 400 10px var(--mono); }
+.tether-step i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--ok); }
+.tether-step.is-waiting { color: var(--accent-strong); }
+.tether-step.is-waiting i { background: var(--coral); animation: source-pulse 2.4s ease-in-out infinite; }
+.tether-line { width: 13%; height: 46px; flex: none; overflow: visible; }
+.tether-line path { fill: none; stroke: var(--coral); stroke-width: 1.6; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; animation: dash 1.6s linear infinite; }
+.tether-phone { display: grid; width: 34%; min-height: 264px; flex: none; grid-template-rows: auto 1fr auto; gap: 12px; padding: 14px 10px 12px; border: 3px solid var(--art-knob, #4a3f38); border-radius: 22px; background: var(--art-raised, #2e2622); box-shadow: 0 22px 40px rgb(0 0 0 / 45%); }
+.tether-app { display: flex; align-items: center; justify-content: space-between; padding-inline: 3px; }
+.tether-app b { color: var(--ink); font: 700 12px var(--display); }
+.tether-app i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.tether-request { display: grid; align-self: end; gap: 8px; padding: 10px; border: 1px solid var(--art-line, #3d322b); border-radius: 11px; background: var(--espresso); }
+.tether-request > b { color: var(--art-bright, #fff3e9); font-size: 11px; font-weight: 600; }
+.tether-request code { padding: 5px 7px; border-radius: 5px; background: rgb(0 0 0 / 24%); color: var(--art-label, #d9bfb0); font: 400 9px var(--mono); }
+.tether-choice { display: flex; flex-wrap: wrap; gap: 5px; }
+.tether-choice span { flex: 1 1 auto; padding: 5px 7px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 999px; color: var(--art-bright, #fff3e9); font-size: 9px; font-weight: 600; text-align: center; white-space: nowrap; }
+.tether-choice span:last-child { border-color: transparent; background: var(--ink); color: #241b17; }
+.tether-input { padding: 6px 10px; border: 1px solid var(--art-line, #3d322b); border-radius: 999px; color: var(--art-dim, #a39488); font-size: 9px; }
+.tether-pair { position: absolute; z-index: 2; bottom: 18px; left: 20px; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 12px; background: var(--espresso); color: var(--art-bright, #fff3e9); box-shadow: 0 14px 28px rgb(0 0 0 / 60%); font-size: 11px; font-weight: 500; animation: note-float 5s ease-in-out infinite; }
+.tether-pair i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--ok); animation: source-pulse 2.4s ease-in-out infinite; }
+.tether-pair b { display: block; margin-bottom: 1px; color: var(--art-label, #d9bfb0); font: 500 8px var(--mono); letter-spacing: 1px; }
+
 .video-window, .robot-card, .passport-ui, .hmi-card, .fl-network, .boq-sheet, .raven-window, .crisis-window, .flagger-browser { transition: transform var(--base) var(--ease); }
 
 /* ---------- About ---------- */
@@ -671,16 +700,17 @@ body::after {
 .project-card .project-art.is-playing * { animation-play-state: running; }
 
 /* Each artwork is assembled once, in the order its story happens. */
-.has-motion .project-art :is(.agent-query, .chat-user, .crisis-sources span:nth-child(1), .boq-row:nth-child(3), .pl-a, .fl-one, .crisis-sources span:nth-child(2), .boq-row:nth-child(4), .pl-b, .fl-two, .robot-greeting, .agent-orchestrator, .crisis-sources span:nth-child(3), .crisis-incident, .boq-row:nth-child(5), .pl-c, .fl-three, .passport-gauge, .flagger-banner, .raven-delta, .robot-subtitle, .boq-row:nth-child(6), .pl-d, .fl-four, .video-timeline span:nth-child(2), .agent-sources span:nth-child(1), .crisis-link, .node-ops, .pl-e, .box-b, .agent-sources span:nth-child(2), .node-centre, .flagger-page mark, .video-timeline span:nth-child(4), .fl-center, .agent-sources span:nth-child(3), .node-room, .chat-ai, .box-a, .agent-answer, .node-brigade, .boq-finding, .raven-invoice, .flagger-device, .planner-alert, .hmi-controls, .crisis-alert) { transition: opacity .5s var(--ease) var(--step, 0ms), scale .5s var(--ease) var(--step, 0ms); }
-.has-motion .project-art:not(.is-seen) :is(.agent-query, .chat-user, .crisis-sources span:nth-child(1), .boq-row:nth-child(3), .pl-a, .fl-one, .crisis-sources span:nth-child(2), .boq-row:nth-child(4), .pl-b, .fl-two, .robot-greeting, .agent-orchestrator, .crisis-sources span:nth-child(3), .crisis-incident, .boq-row:nth-child(5), .pl-c, .fl-three, .passport-gauge, .flagger-banner, .raven-delta, .robot-subtitle, .boq-row:nth-child(6), .pl-d, .fl-four, .video-timeline span:nth-child(2), .agent-sources span:nth-child(1), .crisis-link, .node-ops, .pl-e, .box-b, .agent-sources span:nth-child(2), .node-centre, .flagger-page mark, .video-timeline span:nth-child(4), .fl-center, .agent-sources span:nth-child(3), .node-room, .chat-ai, .box-a, .agent-answer, .node-brigade, .boq-finding, .raven-invoice, .flagger-device, .planner-alert, .hmi-controls, .crisis-alert) { opacity: 0; scale: .92; }
+.has-motion .project-art :is(.agent-query, .chat-user, .crisis-sources span:nth-child(1), .boq-row:nth-child(3), .pl-a, .fl-one, .crisis-sources span:nth-child(2), .boq-row:nth-child(4), .pl-b, .fl-two, .robot-greeting, .agent-orchestrator, .crisis-sources span:nth-child(3), .crisis-incident, .boq-row:nth-child(5), .pl-c, .fl-three, .passport-gauge, .flagger-banner, .raven-delta, .robot-subtitle, .boq-row:nth-child(6), .pl-d, .fl-four, .video-timeline span:nth-child(2), .agent-sources span:nth-child(1), .crisis-link, .node-ops, .pl-e, .box-b, .agent-sources span:nth-child(2), .node-centre, .flagger-page mark, .video-timeline span:nth-child(4), .fl-center, .agent-sources span:nth-child(3), .node-room, .chat-ai, .box-a, .agent-answer, .node-brigade, .boq-finding, .raven-invoice, .flagger-device, .planner-alert, .hmi-controls, .crisis-alert, .tether-prompt, .tether-step, .tether-line, .tether-request, .tether-pair) { transition: opacity .5s var(--ease) var(--step, 0ms), scale .5s var(--ease) var(--step, 0ms); }
+.has-motion .project-art:not(.is-seen) :is(.agent-query, .chat-user, .crisis-sources span:nth-child(1), .boq-row:nth-child(3), .pl-a, .fl-one, .crisis-sources span:nth-child(2), .boq-row:nth-child(4), .pl-b, .fl-two, .robot-greeting, .agent-orchestrator, .crisis-sources span:nth-child(3), .crisis-incident, .boq-row:nth-child(5), .pl-c, .fl-three, .passport-gauge, .flagger-banner, .raven-delta, .robot-subtitle, .boq-row:nth-child(6), .pl-d, .fl-four, .video-timeline span:nth-child(2), .agent-sources span:nth-child(1), .crisis-link, .node-ops, .pl-e, .box-b, .agent-sources span:nth-child(2), .node-centre, .flagger-page mark, .video-timeline span:nth-child(4), .fl-center, .agent-sources span:nth-child(3), .node-room, .chat-ai, .box-a, .agent-answer, .node-brigade, .boq-finding, .raven-invoice, .flagger-device, .planner-alert, .hmi-controls, .crisis-alert, .tether-prompt, .tether-step, .tether-line, .tether-request, .tether-pair) { opacity: 0; scale: .92; }
 .project-art :is(.crisis-sources span:nth-child(2), .boq-row:nth-child(4), .pl-b, .fl-two, .robot-greeting) { --step: 90ms; }
-.project-art :is(.agent-orchestrator, .crisis-sources span:nth-child(3), .crisis-incident, .boq-row:nth-child(5), .pl-c, .fl-three, .passport-gauge, .flagger-banner, .raven-delta) { --step: 160ms; }
+.project-art :is(.agent-orchestrator, .crisis-sources span:nth-child(3), .crisis-incident, .boq-row:nth-child(5), .pl-c, .fl-three, .passport-gauge, .flagger-banner, .raven-delta, .tether-step) { --step: 160ms; }
 .project-art :is(.robot-subtitle, .boq-row:nth-child(6), .pl-d, .fl-four, .video-timeline span:nth-child(2)) { --step: 220ms; }
 .project-art :is(.agent-sources span:nth-child(1), .crisis-link, .node-ops, .pl-e, .box-b) { --step: 340ms; }
 .project-art :is(.agent-sources span:nth-child(2), .node-centre, .flagger-page mark, .video-timeline span:nth-child(4), .fl-center) { --step: 400ms; }
-.project-art :is(.agent-sources span:nth-child(3), .node-room, .chat-ai, .box-a) { --step: 450ms; }
-.project-art :is(.agent-answer, .node-brigade, .boq-finding, .raven-invoice, .flagger-device, .planner-alert, .hmi-controls) { --step: 700ms; }
-.project-art :is(.crisis-alert) { --step: 950ms; }
+.project-art :is(.agent-sources span:nth-child(3), .node-room, .chat-ai, .box-a, .tether-step.is-waiting) { --step: 450ms; }
+.project-art :is(.agent-answer, .node-brigade, .boq-finding, .raven-invoice, .flagger-device, .planner-alert, .hmi-controls, .tether-line) { --step: 700ms; }
+.project-art :is(.crisis-alert, .tether-request) { --step: 950ms; }
+.project-art .tether-pair { --step: 1200ms; }
 
 /* Titles and the portrait are uncovered as they arrive. The text around them never waits. */
 .has-motion main h2 { transition: clip-path .7s var(--ease), translate .7s var(--ease); clip-path: inset(-.2em -.2em -.3em); }
@@ -726,7 +756,7 @@ body::after {
   .project-card:hover .robot-card, .project-card:hover .passport-ui { transform: translateY(-5px) scale(1.025); }
   .project-card:hover .hmi-card { transform: translateY(-5px) rotate(1deg) scale(1.025); }
   .project-card:hover .fl-network { transform: translateY(-4px) scale(1.025); }
-  .project-card:hover .agent-flow { transform: translateY(-4px) scale(1.02); }
+  .project-card:hover .agent-flow, .project-card:hover .tether-scene { transform: translateY(-4px) scale(1.02); }
   .project-card:hover .planner-ui { transform: translateY(-5px) rotate(-1deg) scale(1.025); }
   .project-card:hover .project-info h3 { color: var(--accent); }
 }
@@ -857,6 +887,15 @@ body::after {
   .flagger-page strong { font-size: 13px; }
   .flagger-line { display: none; }
   .flagger-device { bottom: 12px; padding: 8px 12px; font-size: 10px; }
+  .tether-scene { width: 90%; margin-bottom: 34px; }
+  .tether-pc { padding: 9px 9px 10px; }
+  .tether-prompt { margin-bottom: 7px !important; padding: 5px 8px; font-size: 9px; }
+  .tether-step { gap: 6px; padding: 3px 0; font-size: 8px; }
+  .tether-line { width: 9%; }
+  .tether-phone { width: 40%; min-height: 184px; gap: 8px; padding: 10px 7px 8px; border-radius: 17px; }
+  .tether-request { gap: 6px; padding: 7px; }
+  .tether-choice span { padding: 4px 5px; font-size: 8px; }
+  .tether-pair { bottom: 12px; left: 16px; padding: 8px 12px; font-size: 10px; }
   /* The portrait sits beside the title; the text runs under both. */
   .about-grid { grid-template-columns: 112px 1fr; gap: 0 18px; }
   .about-photo { width: 112px; justify-self: start; }
