@@ -80,7 +80,17 @@ export const GERMAN = {
   "watch it there": "dort ansehen",
 
   "The game set in this world. Three to five rulers start with two nations each, and whoever holds more than half of the map wins. You need allies for that, and any of them may be holding a Backstab.": "Das Spiel, das in dieser Welt spielt. Drei bis fünf Herrscher beginnen mit je zwei Nationen, und wer mehr als die Hälfte der Karte hält, gewinnt. Dafür braucht man Verbündete, und jeder von ihnen könnte einen Verrat auf der Hand haben.",
-  "Coming soon": "Demnächst",
+  "Watch the trailer": "Trailer ansehen",
+  "Opens 8 January 2027": "Ab dem 8.\u00a0Januar 2027",
+  "Play the trailer": "Trailer abspielen",
+  "Play the trailer of The Ruthless Conquest, 3 minutes. It loads from YouTube.": "Den Trailer zu The Ruthless Conquest abspielen, 3 Minuten. Er wird von YouTube geladen.",
+  "The official trailer, 3 minutes. It loads from YouTube when you press play, or you can": "Der offizielle Trailer, 3 Minuten, auf Englisch. Er wird erst beim Abspielen von YouTube geladen. Du kannst ihn auch",
+  "Sealed until 8 January": "Versiegelt bis zum 8.\u00a0Januar",
+  "Seven rulers have sealed the game. Every midnight one of them breaks a seal, and when the last one breaks, the way in appears here.": "Sieben Herrscher haben das Spiel versiegelt. Jede Nacht um Mitternacht bricht einer von ihnen ein Siegel, und mit dem letzten erscheint hier der Eingang.",
+  "Seals": "Siegel",
+  "The seals are broken": "Die Siegel sind gebrochen",
+  "The way in is open. The game is free and runs in your browser, alone or with friends.": "Der Eingang ist offen. Das Spiel ist kostenlos und läuft im Browser, allein oder mit Freunden.",
+  "Play the game": "Spiel starten",
   "Seven rulers want your nations": "Sieben Herrscher wollen deine Nationen",
   "Give the world to one of them and see what happens.": "Überlass einem von ihnen die Welt und sieh, was passiert.",
   "Rulers": "Herrscher",
@@ -96,6 +106,7 @@ export const GERMAN = {
   "This is the world so far": "Das ist die Welt bis jetzt",
   "Ten nations, one hymn, one documentary, one game. There is more to tell.": "Zehn Nationen, eine Hymne, eine Dokumentation, ein Spiel. Es gibt noch mehr zu erzählen.",
   "Let’s talk": "Kontakt aufnehmen",
+  "Follow MA5 Productions": "MA5 Productions folgen",
   "Back to the portfolio": "Zurück zum Portfolio",
   "World, story and game by Muhammed Amjad, MA5 Productions. In the documentary, ericbyranmoore is the voice of Marcus Bilbiza, and khooro edited the video. The choir’s voices are generated, and the only instrument is the duff, a plain frame drum, in the scenes of war. The globe is hand-written WebGL, without libraries.": "Welt, Geschichte und Spiel von Muhammed Amjad, MA5 Productions. In der Dokumentation spricht ericbyranmoore den Marcus Bilbiza, geschnitten hat sie khooro. Die Stimmen des Chors sind generiert, und das einzige Instrument ist die Duff, eine einfache Rahmentrommel, in den Kriegsszenen. Der Globus ist handgeschriebenes WebGL ohne Bibliotheken.",
 };
@@ -123,4 +134,30 @@ export const RULERS = [
   { id: "hesper", home: "kuldrikal", wash: "#2f7ff2", ink: "#8fbdff",
     en: ["Old Hesper", "Watches, spies and waits. Strikes once, when the sums are certain.", "The sky was very clear about you.", "Act surprised, please. For an old stargazer."],
     de: ["Der alte Hesper", "Beobachtet, spioniert und wartet. Schlägt einmal zu, wenn die Rechnung sicher aufgeht.", "Der Himmel war sehr eindeutig, was dich betrifft.", "Tut bitte überrascht. Einem alten Sterngucker zuliebe."] },
+];
+
+// The seals on the game, in the order in which they break. Each ruler says one line while the seal holds and one when it is
+// broken. All of them are lines from the game.
+export const SEALS = [
+  { ruler: "tibalt",
+    en: ["I get to go first because I am a prince.", "What does this button do?"],
+    de: ["Ich darf zuerst, weil ich ein Prinz bin.", "Was macht dieser Knopf?"] },
+  { ruler: "vane",
+    en: ["You have my word. It is the only one I own.", "Open the gate. It costs less."],
+    de: ["Ihr habt mein Wort. Es ist das einzige, das ich besitze.", "Öffnet das Tor. Das kommt euch billiger."] },
+  { ruler: "sable",
+    en: ["A little something, sealed. For you only.", "You opened it? How rude."],
+    de: ["Eine Kleinigkeit, versiegelt. Nur für euch.", "Ihr habt es geöffnet? Wie unhöflich."] },
+  { ruler: "pym",
+    en: ["Do you know what that wall cost?", "I am invoicing you for this."],
+    de: ["Wisst ihr, was diese Mauer gekostet hat?", "Das stelle ich euch in Rechnung."] },
+  { ruler: "corvina",
+    en: ["I think not.", "You would strike a widow?"],
+    de: ["Ich denke nicht.", "Ihr würdet eine Witwe schlagen?"] },
+  { ruler: "quillon",
+    en: ["No, dear.", "I shall write this down."],
+    de: ["Nein, mein Kind.", "Das schreibe ich mir auf."] },
+  { ruler: "hesper",
+    en: ["The stars say no. So do I.", "I have seen how this ends. Do go on."],
+    de: ["Die Sterne sagen Nein. Ich auch.", "Ich habe gesehen, wie das endet. Nur weiter."] },
 ];

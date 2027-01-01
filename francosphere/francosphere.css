@@ -161,7 +161,38 @@ figcaption a { text-decoration-color: var(--gold); text-underline-offset: 4px; }
 .game h2 span { display: block; font-size: .5em; line-height: 1.05; }
 .game h3 { font: 400 34px/1.05 var(--stencil); text-transform: uppercase; }
 .game .lead { margin-top: 16px; }
-.soon { margin-top: 28px; padding: 11px 18px; border: 1px solid rgb(255 90 64 / 60%); border-radius: 3px; color: #ff8a74; font-weight: 600; line-height: 1.2; }
+.game-intro .title-actions { justify-content: flex-start; margin-top: 28px; }
+.soon { display: inline-flex; align-items: center; min-height: 52px; padding: 0 17px; border: 1px solid rgb(255 90 64 / 60%); border-radius: 3px; background: rgb(3 4 8 / 45%); color: #ff8a74; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color var(--fast) ease, color var(--fast) ease; }
+@media (hover: hover) { .soon:hover { background: rgb(255 90 64 / 16%); color: #ffb3a4; } }
+.way-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.game-intro .way-in { order: -1; }
+.game-intro .address { display: none; }
+.address { color: var(--soft); font-size: 17px; }
+.trailer { scroll-margin-top: 88px; }
+.trailer .film-frame { aspect-ratio: 16 / 9; }
+
+/* The gate: seven seals of wax on one cord. A broken one lies in two halves, and the cord behind it is gone. */
+.clock { margin-top: 24px; color: var(--bone); font: 500 clamp(36px, 3.4vw, 46px)/1.1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gate .way-in { margin-top: 26px; }
+.seals { display: grid; width: 100%; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 30px; }
+.seals li { position: relative; }
+.seals li:not(:last-child)::before { position: absolute; top: calc(50% - 1px); left: 50%; width: calc(100% + 6px); height: 2px; background: linear-gradient(#f7d98c, #8d6420); content: ""; transition: opacity .5s ease; }
+.seals button { position: relative; display: block; width: 100%; height: 58px; border-radius: 50%; }
+.seals svg { position: absolute; inset: 0; margin: auto; width: 100%; max-width: 58px; aspect-ratio: 1; overflow: visible; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 60%)); transition: transform .7s var(--ease), filter .5s ease; }
+.seals svg:first-child { clip-path: polygon(-10% -10%, 55% -10%, 45% 22%, 59% 41%, 44% 62%, 56% 80%, 49% 110%, -10% 110%); }
+.seals svg:last-child { clip-path: polygon(54% -10%, 44% 22%, 58% 41%, 43% 62%, 55% 80%, 48% 110%, 110% 110%, 110% -10%); }
+.seals .wax { fill: var(--wash); transform: rotate(var(--turn)); transform-origin: 50px 50px; }
+.seals circle { fill: rgb(0 0 0 / 12%); stroke: rgb(0 0 0 / 30%); stroke-width: 2.5; }
+.seals .light { fill: rgb(255 255 255 / 38%); fill-rule: evenodd; }
+.seals .mark { fill: color-mix(in srgb, var(--wash) 45%, #000); fill-rule: evenodd; }
+.seals button[aria-pressed="true"]::after { position: absolute; right: 30%; bottom: -9px; left: 30%; height: 2px; background: var(--gold); content: ""; }
+.seals .is-broken::before { opacity: 0; }
+.seals .is-broken svg { filter: saturate(.55) brightness(.62); }
+.seals .is-broken svg:first-child { transform: translate(-9%, 1%) rotate(-7deg) scale(.9); }
+.seals .is-broken svg:last-child { transform: translate(9%, 7%) rotate(9deg) scale(.9); }
+@media (hover: hover) { .seals li:not(.is-broken) button:hover svg { transform: translateY(-2px); } }
+.gate .ruler-card { min-height: 128px; }
+.gate blockquote, .gate .ruler-card p { text-wrap: balance; }
 .ruler-list { display: grid; width: 100%; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; margin-top: 28px; }
 .ruler-list button { display: grid; width: 100%; justify-items: center; align-content: start; gap: 8px; color: var(--soft); font-size: 15px; line-height: 1.2; text-align: center; }
 .ruler-list svg { width: 64px; height: 64px; padding: 13px; border: 2px solid var(--wash); border-radius: 50%; background: rgb(5 7 13 / 85%); fill: var(--ink); transition: background-color .3s ease, box-shadow .4s ease, transform .4s var(--ease); }
@@ -188,7 +219,13 @@ figcaption a { text-decoration-color: var(--gold); text-underline-offset: 4px; }
 /* ---------- The end */
 .ending { display: grid; min-height: 100svh; align-content: end; justify-items: center; padding: 55svh 24px max(30px, 5svh); text-align: center; }
 .ending > p { max-width: 36em; margin-top: 16px; font-size: 19px; text-wrap: balance; }
-.ending .credits { max-width: 62em; margin-top: 44px; color: var(--dim); font-size: 15px; line-height: 1.55; }
+.follow { margin-top: 40px; }
+.follow p { color: var(--bone); font-weight: 600; }
+.follow ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin-top: 8px; }
+.follow a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 3px; color: var(--soft); font-weight: 500; text-decoration: none; transition: color var(--fast) ease, background-color var(--fast) ease; }
+.follow svg { width: 20px; height: 20px; fill: currentColor; }
+@media (hover: hover) { .follow a:hover { background: rgb(170 195 235 / 11%); color: var(--bone); } }
+.ending .credits { max-width: 62em; margin-top: 32px; color: var(--dim); font-size: 15px; line-height: 1.55; }
 
 /* ---------- Narrow screens: the world above, the text below */
 @media (max-width: 1080px) {
@@ -235,12 +272,25 @@ figcaption a { text-decoration-color: var(--gold); text-underline-offset: 4px; }
   .film figcaption, .then figcaption { padding-inline: var(--edge); }
   .film-frame:not(:has(iframe)) { aspect-ratio: auto; }
   .film-frame img { height: auto; aspect-ratio: 1280 / 603; }
+  .trailer .film-frame:not(:has(iframe)) { aspect-ratio: auto; }
+  .trailer .film-frame img { aspect-ratio: 16 / 9; }
+  .seals { margin-top: 20px; }
+  .seals button { height: 48px; }
+  .clock { margin-top: 16px; }
+  .gate .way-in { margin-top: 18px; }
+  .follow { margin-top: 26px; }
+  .follow ul { gap: 0; }
+  .follow a { gap: 8px; padding: 0 9px; font-size: 16px; }
+  .ending .credits { margin-top: 20px; }
   .play { position: static; display: flex; width: 100%; justify-content: center; border-radius: 0; font-size: 17px; }
   .then { width: 100%; }
   .then img { border-radius: 0; }
   .ending { padding-top: 48svh; }
 }
-@media (max-width: 380px) { .bar .sound span { display: none; } }
+@media (max-width: 380px) {
+  .bar .sound span { display: none; }
+  .follow a { gap: 7px; padding: 0 5px; font-size: 15px; }
+}
 
 /* ---------- Low, wide windows: small laptops. A nation's text takes the place of the introduction. */
 @media (min-width: 820px) and (min-aspect-ratio: 95/100) and (max-height: 800px) {

@@ -2,6 +2,7 @@
 // Every part of the page with a `data-key` has an entry in KEYS. Between two of them the world blends from one to the other.
 import { GERMAN, RULERS } from "./copy.js";
 import { EMBLEMS, EYE } from "./emblems.js";
+import { createGate } from "./gate.js";
 import { clamp, colour, mix, smooth } from "./gl.js";
 import { createPlanet, NATIONS } from "./planet.js";
 import { createScore } from "./score.js";
@@ -124,9 +125,10 @@ const KEYS = {
   crowd: { at: [3.15, -0.5], tilt: 0.78, span: [2.5, 2.2], names: 0, doubt: 1, army: 0, battle: 1, crowd: 1, war: 0.15, mix: "hush" },
   republic: { at: [3.0, -0.5], tilt: 0.66, span: [3.3, 2.8], names: 0.9, crowd: 1, battle: 1, republic: 1, mist: 0.35, mix: "dawn" },
   game: { at: [0, -0.2], tilt: 0.4, globe: 1.05, realm: 1, war: 0.35, mix: "calm" },
+  gate: { at: [0, -0.2], tilt: 0.4, globe: 1.05, realm: 1, mist: 0.92, war: 0.1, mix: "hush" },
   rulers: { at: [0, -0.2], tilt: 0.36, globe: 1.05, realm: 1, war: 0.5, mix: "war" },
   weapon: { at: [2.7, 0.15], tilt: 0.72, span: [5.2, 4.2], realm: 1, war: 0.6, mix: "fear" },
-  ending: { at: [0, -0.35], tilt: 0.5, globe: 0.78, box: [0, 0.05, 1, 0.6], tall: [0, 0.09, 1, 0.42], names: 0, sunP: 1, sun: -0.42, mix: "dawn" },
+  ending: { at: [0, -0.35], tilt: 0.5, globe: 0.78, box: [0, 0.05, 1, 0.6], tall: [0, 0.06, 1, 0.33], names: 0, sunP: 1, sun: -0.42, mix: "dawn" },
 };
 const NUMBERS = [...Object.keys(CLEAR), "x", "z", "tilt", "sink", "zoom", "sx", "sy"];
 
@@ -257,7 +259,7 @@ const paint = (dt) => {
     });
     if (section.id === "game") score.prepare();
     if (name !== "nations" && hovered) hovered = null;
-    body.classList.toggle("can-turn", ["world", "nations", "game", "rulers", "ending"].includes(name));
+    body.classList.toggle("can-turn", ["world", "nations", "game", "gate", "rulers", "ending"].includes(name));
   }
   const k = isCalm || now.x === undefined ? 1 : 1 - Math.exp(-dt * 4.2);
   NUMBERS.forEach((n) => { now[n] = now[n] === undefined ? shot[n] : mix(now[n], shot[n], k); });
@@ -303,7 +305,7 @@ const paint = (dt) => {
     n.hot = mix(n.hot, hovered === id && !isChosen ? 1 : 0, quick);
     const lit = Math.max(n.focus, isFree);
     n.lift = lit * 0.075 + n.hot * 0.02;
-    const isSpared = lit > 0.3 || (id === "lilaurthalo" && now.holy > 0.6);
+    const isSpared = lit > 0.3 || (id === "lilaurthalo" && now.holy > 0.6) || (name === "gate" && (gate.isClear(id) || hovered === id));
     n.mist = mix(n.mist, isSpared ? 0 : now.mist, quick);
     n.fire = id === "lilaurthalo" ? 0 : now.fire;
     n.scorch = Math.max(n.ruin, id === "barakir" ? 0.09 * (1 - now.realm) * now.sink : 0);
@@ -457,22 +459,52 @@ const letGo = (event) => {
 window.addEventListener("pointerup", letGo);
 window.addEventListener("pointercancel", letGo);
 
-// ---------- The documentary
-$(".film button").addEventListener("click", () => {
+// ---------- The documentary and the trailer. Only one of them plays at a time.
+let stopFilm = () => {};
+const startFilm = (figure) => {
+  const frame = $(".film-frame", figure);
+  const poster = $("button", frame);
+  if (!poster) return;
+  stopFilm();
   const film = document.createElement("iframe");
-  film.src = `https://www.youtube-nocookie.com/embed/b5wGk5007fs?autoplay=1&rel=0&hl=${language}`;
-  film.title = "Do Or Die, Republic of Bilbiza Documentary";
+  film.src = `https://www.youtube-nocookie.com/embed/${figure.dataset.video}?autoplay=1&rel=0&hl=${language}`;
+  film.title = figure.dataset.title;
   film.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   film.allowFullscreen = true;
-  $(".film-frame").replaceChildren(film);
-  film.focus();
+  frame.replaceChildren(film);
+  film.focus({ preventScroll: true });
+  stopFilm = () => frame.replaceChildren(poster);
   score.turn(false);
+};
+$$(".film").forEach((figure) => $("button", figure).addEventListener("click", () => startFilm(figure)));
+$("#watch").addEventListener("click", () => startFilm($("#trailer")));
+
+// ---------- The gate to the game
+const gate = createGate({
+  root: $("#gate"),
+  isCalm,
+  put,
+  onPoint(nation) {
+    hovered = nation;
+    isDirty = true;
+  },
+  onBreak(nation, isLast) {
+    isDirty = true;
+    if (!isLast || !planet) return;
+    score.play("march", 0.8);
+    play(3.4, (t) => { world.shock = [...planet.byId[nation].home, ease(t) * 9, t === 1 ? 0 : (1 - t) ** 1.5]; });
+  },
+  onOpen() {
+    KEYS.gate.mix = "dawn";
+    if (chapter === "gate") score.to("dawn");
+    measure();
+  },
 });
 
 // ---------- The rulers
 let campaign = 0;
 let ruling = null;
-const card = $(".ruler-card");
+const card = $(".rulers .ruler-card");
 const renderRulers = () => {
   RULERS.forEach((ruler, i) => { $("span", rulerButtons[i]).textContent = ruler[language][0]; });
   if (!ruling) return;
@@ -605,7 +637,7 @@ soundButtons.forEach((button) => {
 });
 // A press on the sound buttons or on the film decides about the sound itself.
 ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((type) => window.addEventListener(type, (event) => {
-  if (!event.target.closest?.(".sound, .sound-start, .film")) score.wake();
+  if (!event.target.closest?.(".sound, .sound-start, .film, #watch")) score.wake();
 }, { passive: true }));
 const setLanguage = (next) => {
   language = next;
@@ -618,6 +650,7 @@ const setLanguage = (next) => {
   window.history.replaceState(null, "", url);
   translate();
   renderRulers();
+  gate.speak(language);
   measure();
 };
 $("#language").addEventListener("click", () => setLanguage(language === "en" ? "de" : "en"));
@@ -669,6 +702,7 @@ $$(".stanzas p, .step, .hymn header, .story header").forEach((element) => reader
 // ---------- Loading
 translate();
 renderRulers();
+gate.speak(language);
 const open = () => {
   if (!genesis) body.dataset.scene = "open";
   else body.dataset.scene = "genesis";
