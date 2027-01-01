@@ -230,8 +230,9 @@ const createWorld = (view, dt) => {
     body.dataset.scene = "open";
   }
 };
+let isWaiting = false; // at the entrance, before anything has begun
 const hurry = () => {
-  if (genesis) genesis.rate = 6;
+  if (genesis && !isWaiting) genesis.rate = 6;
 };
 ["wheel", "touchmove", "keydown", "pointerdown"].forEach((type) => window.addEventListener(type, hurry, { passive: true }));
 
@@ -283,7 +284,7 @@ const paint = (dt) => {
   }
 
   const view = { ...now, birth: 1, nations, from: world.from, wipe: world.wipe, shock: world.shock, eye: world.eye };
-  if (genesis) createWorld(view, dt);
+  if (genesis) createWorld(view, isWaiting ? 0 : dt);
   view.dark = Math.max(now.dark, world.dark);
   view.fade = now.fade * world.fade;
   view.x += spin.x + Math.sin(time * 0.07) * 0.22 * now.sink;
@@ -616,6 +617,14 @@ const wantsSound = () => {
   } catch { /* private browsing: nothing is remembered */ }
   return !navigator.connection?.saveData;
 };
+/** The visitor's own choice, which the page remembers. */
+const wishSound = (next) => {
+  score.turn(next);
+  try {
+    if (next) window.localStorage.removeItem(SILENCE);
+    else window.localStorage.setItem(SILENCE, "off");
+  } catch { /* private browsing */ }
+};
 const soundButtons = [$(".sound"), $(".sound-start")];
 function renderSound() {
   const { isHeard } = score;
@@ -626,18 +635,11 @@ function renderSound() {
 }
 soundButtons.forEach((button) => {
   button.hidden = false;
-  button.addEventListener("click", () => {
-    const next = !score.isHeard;
-    score.turn(next);
-    try {
-      if (next) window.localStorage.removeItem(SILENCE);
-      else window.localStorage.setItem(SILENCE, "off");
-    } catch { /* private browsing */ }
-  });
+  button.addEventListener("click", () => wishSound(!score.isHeard));
 });
 // A press on the sound buttons or on the film decides about the sound itself.
 ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((type) => window.addEventListener(type, (event) => {
-  if (!event.target.closest?.(".sound, .sound-start, .film, #watch")) score.wake();
+  if (!event.target.closest?.(".sound, .sound-start, .film, #watch, .entry")) score.wake();
 }, { passive: true }));
 const setLanguage = (next) => {
   language = next;
@@ -684,8 +686,46 @@ $("#back").addEventListener("click", (event) => {
   } catch { /* opened directly: the link simply leads home */ }
 });
 
+// ---------- The entrance
+// The choir sings from the first moment. A visitor who comes from the site has pressed a link, and the browser lets it play.
+// Opened directly, browsers keep a page silent until it is pressed, so then the world waits at an entrance for that press.
+const entry = $(".entry");
+const outside = [$(".skip-link"), $(".bar"), $("main")];
+const enter = (isSung) => {
+  if (!isWaiting) return;
+  isWaiting = false;
+  wishSound(isSung);
+  document.documentElement.classList.remove("is-waiting");
+  outside.forEach((element) => { element.inert = false; });
+  entry.classList.add("is-over");
+  window.setTimeout(() => { entry.hidden = true; }, isCalm ? 0 : 900);
+};
+entry.addEventListener("click", (event) => enter(!event.target.closest(".entry-silent")));
+entry.addEventListener("keydown", (event) => {
+  if (event.target !== entry || (event.key !== "Enter" && event.key !== " ")) return;
+  event.stopPropagation(); // any other key press hurries the creation along
+  event.preventDefault();
+  enter(true);
+});
+const arrive = async () => {
+  if (!wantsSound()) return;
+  isWaiting = true;
+  score.turn(true);
+  if (await score.isAllowed()) {
+    isWaiting = false;
+    return;
+  }
+  document.documentElement.classList.add("is-waiting");
+  outside.forEach((element) => { element.inert = true; });
+  entry.hidden = false;
+  entry.focus({ preventScroll: true });
+};
+
 score.rest(document.hidden);
-if (wantsSound()) score.turn(true);
+arrive().catch((error) => { // no sound on this device: the world does not wait for it
+  console.warn(error);
+  isWaiting = false;
+});
 document.addEventListener("visibilitychange", () => score.rest(document.hidden));
 window.addEventListener("pagehide", () => score.rest(true));
 window.addEventListener("pageshow", (event) => {

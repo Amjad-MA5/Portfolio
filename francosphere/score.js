@@ -1,6 +1,6 @@
 // The score of the game: one piece for men's voices in five layers of the same length, always in step.
 // The page only decides which layers are heard. It plays unless the visitor turns it off. Browsers may hold it back until
-// the first press on the page, and nothing is downloaded before it is allowed to play.
+// the first press on the page. The layers are fetched before that, so that it starts with the press, and never if it is off.
 const LOOP = 76.8;
 const LEAD = 0.15;
 const LAYERS = ["bed", "theme", "pulse", "war", "climax"];
@@ -37,6 +37,15 @@ export function createScore({ onChange }) {
     if (!response.ok) throw new Error(`${name}.mp3: ${response.status}`);
     return context.decodeAudioData(await response.arrayBuffer());
   };
+  const layers = {}; // what has been fetched, or is on its way
+  const fetchLayer = (name) => {
+    layers[name] ??= load(name).catch((error) => {
+      delete layers[name]; // it is tried again when this layer is next needed
+      throw error;
+    });
+    return layers[name];
+  };
+  const fetchMix = () => Object.keys(MIXES[mix]).forEach((name) => fetchLayer(name).catch(() => {}));
   const levels = (seconds) => LAYERS.forEach((name) => {
     playing[name]?.gain.setTargetAtTime(MIXES[mix][name] ?? 0, context.currentTime, seconds / 3);
   });
@@ -48,7 +57,7 @@ export function createScore({ onChange }) {
     playing[name] = gain;
     try {
       const source = context.createBufferSource();
-      source.buffer = await load(name);
+      source.buffer = await fetchLayer(name);
       source.loop = true;
       source.loopStart = LEAD;
       source.loopEnd = LEAD + LOOP;
@@ -57,7 +66,7 @@ export function createScore({ onChange }) {
       source.start(at, LEAD + ((at - began) % LOOP));
       levels(2);
     } catch {
-      delete playing[name]; // it is tried again when this layer is next needed
+      delete playing[name];
     }
   };
   const isHeard = () => isOn && context?.state === "running";
@@ -104,9 +113,16 @@ export function createScore({ onChange }) {
       }
       if (isOn) {
         context.resume().catch(() => {});
+        fetchMix();
         start();
       } else if (context) volume();
       onChange();
+    },
+    /** Will the browser let it play without a press? It gets a moment to answer. */
+    async isAllowed() {
+      if (context.state === "running") return true;
+      await Promise.race([context.resume().catch(() => {}), new Promise((done) => { window.setTimeout(done, 250); })]);
+      return context.state === "running";
     },
     /** Called on every press: the first one lets a score play that the browser held back. */
     wake() {
@@ -128,6 +144,7 @@ export function createScore({ onChange }) {
     to(next) {
       if (next === mix) return;
       mix = next;
+      if (isOn) fetchMix();
       apply(2.5);
     },
     /** Fetches the single sounds, when the visitor gets near the part that uses them. */
