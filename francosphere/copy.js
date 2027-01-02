@@ -110,6 +110,7 @@ export const GERMAN = {
   "Ten nations, one hymn, one documentary, one game. There is more to tell.": "Zehn Nationen, eine Hymne, eine Dokumentation, ein Spiel. Es gibt noch mehr zu erzählen.",
   "Let’s talk": "Kontakt aufnehmen",
   "Follow MA5 Productions": "MA5 Productions folgen",
+  "Buy me a coffee": "Spendier mir einen Kaffee",
   "Back to the portfolio": "Zurück zum Portfolio",
   "World, story and game by Muhammed Amjad, MA5 Productions. In the documentary, ericbyranmoore is the voice of Marcus Bilbiza, and khooro edited the video. The choir’s voices are generated, and the only instrument is the duff, a plain frame drum, in the scenes of war. The globe is hand-written WebGL, without libraries.": "Welt, Geschichte und Spiel von Muhammed Amjad, MA5 Productions. In der Dokumentation spricht ericbyranmoore den Marcus Bilbiza, geschnitten hat sie khooro. Die Stimmen des Chors sind generiert, und das einzige Instrument ist die Duff, eine einfache Rahmentrommel, in den Kriegsszenen. Der Globus ist handgeschriebenes WebGL ohne Bibliotheken.",
 };
